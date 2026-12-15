@@ -2,6 +2,7 @@ import { ArrowRight, Asterisk, Sparkle } from 'lucide-react';
 import { HERO_COLLAGE } from '../data/agencyData';
 import { DotCluster, Eyebrow, HireBadge } from './DesignBits';
 import Galaxy from './Galaxy';
+import { NetworkCanvas } from './NetworkCanvas';
 import { ResilientImage } from './ResilientImage';
 
 const MARQUEE_ITEMS = [
@@ -75,6 +76,7 @@ export function HeroSection() {
             lightMode={false}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-surface/80 via-surface/30 to-transparent" />
+          <NetworkCanvas />
         </div>
 
         <DotCluster className="hidden md:block absolute top-4 left-1/2 w-32 -translate-x-1/2" />
