@@ -83,14 +83,39 @@ export interface FaqItem {
 }
 
 export const BRAND_IMAGES = {
-  logo: 'https://lh3.googleusercontent.com/aida/ALJJyrApsKPP06BEE3NgbcxRRgWzVvs1X8wRN-BQdrQnxEf12iCaamf1LaU7gPfMLeMnc8XJosNHGTWnUM-NTXEIdZjODqyJbmV11rg9NrByiBRmQZf4YkPVtxKeBWj_qmXbByp-jKmVnnGDIR8K_hCIt6OpDyQOKlRDcnqGcrDCyCGA9bT4OvDxVZZLDsGwR1oCfXNwryX4tKPY2WbENFcVDnZtTQRzarWm3cA0khhBfSQDEU89J7VhL50Gti02',
+  logo: '',
   heroDashboard:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBukYsjI7lAhcR1040phWoouOJ8rU4d3UcTBF0idZ1NQa4UvIpVfb2gSaLdcnRqb2cBdOKV9RuZ8pZHzigzY9NPn0nc8qo_cV0wn3iDsaWVacrvKoQfQCKzXdEl86hUITQqgIJco7-7rVpwe8_HHAREho4FrBhgZGW1WODQnqwmli7nazYSKJGUvmEXkPOGBA-B8ZUaYazEmKgDbx4FG4yE8C_hh9xpD_inuTPFYjF2hTuSua4cuJdpclszoWxwV9BW',
+    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=75&auto=format&fit=crop',
   aboutWorkspace:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB_1ntWTfBBFVThZAjzxexIf-mcA5u6Wujk58AdZ3WE63gZ43pk_LDA1DdJwUCGTSUyTXKhtOX-uHaXHFoG_SRZ1WnvYsdHl2QVAVnXP43TCplC1UHjZScU5m_XMoSOU0RzTI5Q6DWN5tW-50UylG-BPeE0t3hMsxbViUcmaOUfAryvgqikrw2cGwTQ-WL_pgDVbKL8Zrbv3P_UwdhM0_SjoLa4Cqh8CEN6fJkNPO6hblRasZ2L1t98V2AJLVyMHxs',
+    'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=75&auto=format&fit=crop',
   contactWorkspace:
-    'https://lh3.googleusercontent.com/aida/ALJJyrA9AsoHdqs0amlP9eC-7_SzMUI9Wf9BYY1hDUB70kOrjRpufvv_F1F0WmqgMzIx17aOcj5wrMYU6Ez3P1F9hO6MKZi1FO7TvbG5EkfFquGPGIAynNia0i0CHLLFQv2ddhlAD6ZSzTQIQIR2neXM1WaRXqGBU407CNJN-KDx5iBJqrnjc1qbpEWYqefxGHOsyZNa4A2ubTZnb390ueZ7VLtPZmLA1NoZQI0SVEhgKfn2cWde9GoDBQ0H642tEA',
+    'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=900&q=75&auto=format&fit=crop',
 };
+
+export const HERO_COLLAGE = [
+  'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=75&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=75&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=75&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=75&auto=format&fit=crop',
+];
+
+export const ABOUT_IMAGES = [
+  'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=900&q=75&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=900&q=75&auto=format&fit=crop',
+];
+
+export const CONTACT_INFO = {
+  phone: '+91 98765 43210',
+  phoneHref: 'tel:+919876543210',
+  email: 'hello@visualhubz.com',
+  location: 'Mumbai & Bengaluru, India',
+};
+
+export const ABOUT_SKILLS = [
+  { id: 'growth', label: 'Brand & Marketing Growth', value: 92 },
+  { id: 'creative', label: 'Creativity & Content Production', value: 88 },
+  { id: 'performance', label: 'Performance Ads & ROI', value: 95 },
+];
 
 export const NAV_LINKS = [
   { href: '#home', label: 'Home' },
@@ -117,7 +142,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       'Creative designs that communicate your brand and make your business unforgettable.',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrA3riXRVcscS96jZiRHAo4_vbwgilzOBoIN9xt16Ww69qqQMvgK3MWda99U-Zn0p1EOGoVbZdp7J6-wcMI-skNgF7w566_AW262g_K45GQoAmEHiUrAi2jCCHz9dKWtLVEv1DS47v-R0bW55cyvw99kiwVAMcvj2MtK659jNBbRf2DExYDuR7lYOkEPmX_ARI3es2oNBFbTCqkrVc8qyyYtY9Hedw03kMrm-pSXmBOiDrz0NgUmi1_R4P5VYHxTKsI',
+      'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&q=75&auto=format&fit=crop',
     imageAlt: 'Luxury brand identity, business cards, and packaging mockups',
     accent: 'cyan',
     iconName: 'palette',
@@ -140,7 +165,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       'We turn your raw footage into engaging visual stories that connect, inspire, and convert.',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBvM3C0GHA9XhoH_rG8D-MO4Vg_o3C9YGND2zn7-T-IDOOqBCx8KqQgtjL7CNbuxALTJFaEZGUFC0QlEw2F9fu08IG8vAD8wJghElCdZtBayKQwiziCzx0cVeXO4WxzUAaoqwo9Tio_FBgwEx1a4y5CnXi_DHwxP2P91VtmQjEr-3HmwXVitAiD_asXPEnV-v0q7mGrYhMzl5H1L7W5reHStJ_8RAMuR8Wu59RgqEBKQokYTVXwHjlgLsZzwq8R7Jk',
+      'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=900&q=75&auto=format&fit=crop',
     imageAlt: 'Professional video editing workstation with color-graded timeline',
     accent: 'gold',
     iconName: 'film',
@@ -163,7 +188,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       'High-quality product photography that showcases your products in the best light.',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBicz2JIjwZ8vcbDxHlabENR3HuHDPt8BrQeIJ7rzdTsLP-djQpHOeagwbVruVc0HPCQYML9MBBclFDjiTy9b4b_vGsknLiage80OoscnYCgYvqGXtltDiVXZFdCJde_PJ7fBm_02XdfTxp1FqXyBMy4AWKVO-9BXtKti_gdfpXXYxjF7li5PV0F4mFeAVAwuW1RSvUTBhlBpMuZJQWmVeSXkOllcHHu0Xcp9KFnAL8vP3BvzWCJ1K0fUBpec_Kndo',
+      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900&q=75&auto=format&fit=crop',
     imageAlt: 'Commercial studio product photography setup with luxury lighting',
     accent: 'cyan',
     iconName: 'camera',
@@ -184,7 +209,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       'Build a powerful social presence, engage the right audience, and drive measurable growth.',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDOdVCiXQ2YyDVH3TYFEuqtX5YzrrmPj5MRhp9qmCSQvDLFkL4NfuqKgjzsKImVh8gwZVuLeIV2eicaEJmphyTHGAWbR-dh-4gEDb0KCfkcatjP5FUf_JxmwRRnf7z3eEdV8JZbQrIS7Q2Lxg8nXQ0WSDD1HoNabMjLIuH8D-6fje7GR5UgySCiA9KbDNZsQo3E-l-0mHD9FTNVeJzZkTjtoWSvjGnzulolrbMmEvkp5crPquIlXttga6YRAFzwDg',
+      'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=900&q=75&auto=format&fit=crop',
     imageAlt: 'Smartphone displaying social media engagement and campaign growth',
     accent: 'gold',
     iconName: 'share2',
@@ -207,7 +232,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       'We build powerful, responsive websites that turn visitors into customers.',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCNA2g1h1jU_Aprww0acGalRrvbCtpscctTfehDMogDM2C8b8zqFPRPlbJNzZfRIBKtL9TUDp0-kmR_RyHzBk1XskVHepN_hUIL43txJUvlvtS43DEJm5Ch6vV0g00ggxKryWbc4V4DZroexQhtThlTqaRFNFuM8sicWBt1W5AfdsNLgUrs1sIb-cPJttst0xDCjTlcPGqBhdUlVGEosaxjrAd1BMI9SKQ3U_W6ODlAfLYjBFibHQN6Xg0i2z4',
+      'https://images.unsplash.com/photo-1547658719-da2b51169166?w=900&q=75&auto=format&fit=crop',
     imageAlt: 'Laptop and tablet showing responsive website design',
     accent: 'cyan',
     iconName: 'monitor',
@@ -230,7 +255,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       'Improve search rankings, attract quality traffic, and grow your organic visibility.',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBaiVNT_GkTVverlATL0o3RFStc8HtudKQdHcHhNEyAxWDIxIO0_q1WEmTK2pjfFWBJxgI_QmEka9MOl0wUzZyL8qY_nMcGjzS_lB1oIjQLvTXACpjSmGUcTMrakggplv1VcKoBEfJIdL_n5gPE1jhWUQ_O62BpOdN009765_nazh0U7IA_dfJgIwxfpmoKgHPCfLaau-O2Nwpfr2-jTWi7a7rRbOqSHTyu5PErRZd7RgVTGtbHwljrmGc',
+      'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=900&q=75&auto=format&fit=crop',
     imageAlt: 'Search engine optimization ranking curves and analytics',
     accent: 'gold',
     iconName: 'search',
@@ -274,7 +299,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       'Build meaningful customer relationships through strategic content and personalized marketing.',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDOdVCiXQ2YyDVH3TYFEuqtX5YzrrmPj5MRhp9qmCSQvDLFkL4NfuqKgjzsKImVh8gwZVuLeIV2eicaEJmphyTHGAWbR-dh-4gEDb0KCfkcatjP5FUf_JxmwRRnf7z3eEdV8JZbQrIS7Q2Lxg8nXQ0WSDD1HoNabMjLIuH8D-6fje7GR5UgySCiA9KbDNZsQo3E-l-0mHD9FTNVeJzZkTjtoWSvjGnzulolrbMmEvkp5crPquIlXttga6YRAFzwDg',
+      'https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=900&q=75&auto=format&fit=crop',
     imageAlt: 'Strategic content calendar and email automation campaigns',
     accent: 'gold',
     iconName: 'mail',
@@ -399,7 +424,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       'Complete visual identity, metallic gold foil packaging, and corporate brand guidelines for a luxury skincare house.',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrC4zbQzmez1lP20r_fq6-U8KyuYcsj647peUXZI2c1FDU_3SMo874oCrVv8L3p-mZrrzGyosccKBPg40aM4MMlWSW0CVstvTg_4DvykAX4c95QTv6U5GjlT6aY64ZS4n_tqf4CgTms-Uv5BAvilVAbe-HrccEjAXpwVx5xpzuS6fQTuquXEv1nu2Ct9E1n9SaT0DGa2LilfFW3PuTdxb1-xRQiQzEBB4GVks4RbJyY3SnblYKDFfUEbokT-PqY',
+      'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=900&q=75&auto=format&fit=crop',
     imageAlt: 'Aurelia Luxury Skincare Packaging & Brand Identity',
     accent: 'gold',
     formServiceValue: 'Graphic Design',
@@ -414,7 +439,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       'High-converting Instagram carousel series, restaurant promotional posters, and local table-booking ad funnel.',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBr0W3OElu3hhcDneBCb6abVlpvLHBFtW5m2naLCci_TAoiGPw0Cj-lnl5wCAY3WLVRuB1AxcwLxEceMHJgAAsXo6fR_UhDQWQzbI8agb594PbonUgYCa8E4Xk4kvZ8lSHNLYla4YYTtx3G6vs206GfjV_qmjKgyD-Si0QyGiS8Nrd50xhNJz268e3SROMRlg1bop9ossrZtGzjXa7QPptRxaurF3dpvBdLr5aJnB2ULeKoEs6SlquYou2Rf3B3wg',
+      'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=75&auto=format&fit=crop',
     imageAlt: 'Saffron & Ember Restaurant Promotional Campaign',
     accent: 'cyan',
     formServiceValue: 'Social Media Marketing',
@@ -429,7 +454,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       'Responsive SaaS marketing website and interactive product tour built for enterprise conversion.',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCNA2g1h1jU_Aprww0acGalRrvbCtpscctTfehDMogDM2C8b8zqFPRPlbJNzZfRIBKtL9TUDp0-kmR_RyHzBk1XskVHepN_hUIL43txJUvlvtS43DEJm5Ch6vV0g00ggxKryWbc4V4DZroexQhtThlTqaRFNFuM8sicWBt1W5AfdsNLgUrs1sIb-cPJttst0xDCjTlcPGqBhdUlVGEosaxjrAd1BMI9SKQ3U_W6ODlAfLYjBFibHQN6Xg0i2z4',
+      'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=75&auto=format&fit=crop',
     imageAlt: 'NexaPay FinTech Responsive Website Design',
     accent: 'gold',
     formServiceValue: 'Website Design',
@@ -444,7 +469,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       'Dramatic dark-slate commercial macro photography for e-commerce storefront and billboard launch.',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBicz2JIjwZ8vcbDxHlabENR3HuHDPt8BrQeIJ7rzdTsLP-djQpHOeagwbVruVc0HPCQYML9MBBclFDjiTy9b4b_vGsknLiage80OoscnYCgYvqGXtltDiVXZFdCJde_PJ7fBm_02XdfTxp1FqXyBMy4AWKVO-9BXtKti_gdfpXXYxjF7li5PV0F4mFeAVAwuW1RSvUTBhlBpMuZJQWmVeSXkOllcHHu0Xcp9KFnAL8vP3BvzWCJ1K0fUBpec_Kndo',
+      'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=900&q=75&auto=format&fit=crop',
     imageAlt: 'ChronoVibe Luxury Watch Studio Photoshoot',
     accent: 'cyan',
     formServiceValue: 'Product Photoshoots',
@@ -459,7 +484,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       'High-energy 4K commercial edit, motion graphics package, and 15 vertical Reels generating 2.1M views.',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBvM3C0GHA9XhoH_rG8D-MO4Vg_o3C9YGND2zn7-T-IDOOqBCx8KqQgtjL7CNbuxALTJFaEZGUFC0QlEw2F9fu08IG8vAD8wJghElCdZtBayKQwiziCzx0cVeXO4WxzUAaoqwo9Tio_FBgwEx1a4y5CnXi_DHwxP2P91VtmQjEr-3HmwXVitAiD_asXPEnV-v0q7mGrYhMzl5H1L7W5reHStJ_8RAMuR8Wu59RgqEBKQokYTVXwHjlgLsZzwq8R7Jk',
+      'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=900&q=75&auto=format&fit=crop',
     imageAlt: 'VoltFit Brand Anthem & Reels Production',
     accent: 'gold',
     formServiceValue: 'Video Editing',
@@ -474,7 +499,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       'Full-funnel Google Search and Meta Advantage+ campaign scaling monthly revenue by 310%.',
     image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBaiVNT_GkTVverlATL0o3RFStc8HtudKQdHcHhNEyAxWDIxIO0_q1WEmTK2pjfFWBJxgI_QmEka9MOl0wUzZyL8qY_nMcGjzS_lB1oIjQLvTXACpjSmGUcTMrakggplv1VcKoBEfJIdL_n5gPE1jhWUQ_O62BpOdN009765_nazh0U7IA_dfJgIwxfpmoKgHPCfLaau-O2Nwpfr2-jTWi7a7rRbOqSHTyu5PErRZd7RgVTGtbHwljrmGc',
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=75&auto=format&fit=crop',
     imageAlt: 'Kaya Organics Google & Meta Ads Scaling',
     accent: 'cyan',
     formServiceValue: 'Google & Meta Ads',
@@ -546,7 +571,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     name: 'Rohan Kapoor',
     role: 'Founder, NexaPay Systems',
     avatar:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAQK0e9Xh-kg9cNZNPJUQMVrvVu52_EJGJes78ycKm8kpWt4-5YG_9hzDX6igAqyd2Rh-7kAeGDgWHFduMZhkfqGrMnuykrcyCDs2cuzXK4V7uKFmwBf7MrQOJKKvYY7VbXdqfGCK7Ixb6iGNVksxAUb7JMAha6_Qm0j3b2pbC-CtLrrjJQrIRK1tLYv0wBwvKI_RQnodGQfYwLIjojP5jcOdLewBdjIUnhltefiVC4NdiRcCSM_dothhE',
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=75&auto=format&fit=crop',
     avatarAlt: 'Rohan Kapoor portrait',
     accent: 'blue',
   },
@@ -557,7 +582,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     name: 'Ananya Sharma',
     role: 'Director, Aurelia Botanics',
     avatar:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBnsj7iCzV_tb2igpuV04BpsjcczOQSnx_SitCoFT9p0LnPasBYrAro8g4nVmolpTW1DeWcp24Pna8jr90_gLidS_hHAa43XibVm-Br5BJPU2D2THjXwelxXd9XjA8oF1ZK7IFebpHK43qzdhE1fLm9EyJdPYSJmHlDAC0pD4TR86z9UfYgHdLQ2oCsi-eWEABQODXDjI-CfPk1dI18k8_sswCR5HpkRBjw73V36GK0Hs-fOCwZU-cMGQ',
+      'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=75&auto=format&fit=crop',
     avatarAlt: 'Ananya Sharma portrait',
     accent: 'gold',
   },
@@ -568,7 +593,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     name: 'Vikram Malhotra',
     role: 'CEO, ChronoVibe Retail',
     avatar:
-      'https://lh3.googleusercontent.com/aida/ALJJyrA2uZug69zCTVanRXK8_U3L8e4RO55oLvorgZBu9ivp89J692hrcq60HKDlV7nuGlYmkVVx3qdppD-ppXfEXTgr0gxUAMzsjWNIAGstR_FifBpgP3JxxP9k0TisSItxcjc1n6wUn1hgV_bQjFhrS9ZuGof3jpEIPQgXIR-55kF0rhOzZiuphb68DC8ZvLz5acAtdwtQKNinDNRZszTWSJi2cMjvkZnAl-McJ6FcpV-DrkuQnLDeMM7umnE',
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=75&auto=format&fit=crop',
     avatarAlt: 'Vikram Malhotra portrait',
     accent: 'blue',
   },

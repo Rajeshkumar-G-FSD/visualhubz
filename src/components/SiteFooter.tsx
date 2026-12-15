@@ -1,6 +1,6 @@
 import { ArrowUp } from 'lucide-react';
-import { BRAND_IMAGES, NAV_LINKS } from '../data/agencyData';
-import { ResilientImage } from './ResilientImage';
+import { NAV_LINKS } from '../data/agencyData';
+import { BrandMark } from './DesignBits';
 
 const SERVICE_FOOTER_LINKS = [
   'Graphic Design',
@@ -19,14 +19,7 @@ export function SiteFooter({ showBackToTop }: { showBackToTop: boolean }) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
             <div className="flex flex-col gap-gutter-md">
               <div className="flex items-center gap-gutter-md">
-                <div className="w-14 h-14 rounded-lg overflow-hidden border border-outline-gold shrink-0">
-                  <ResilientImage
-                    src={BRAND_IMAGES.logo}
-                    alt="Visual Hubz Logo"
-                    fallbackTitle="VH"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                <BrandMark className="w-14 h-14" />
                 <div>
                   <div className="font-headline text-title-lg text-on-surface">
                     VISUAL <span className="text-luxury-gold">HUBZ</span>

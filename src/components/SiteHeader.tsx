@@ -1,7 +1,67 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { BRAND_IMAGES, NAV_LINKS } from '../data/agencyData';
-import { ResilientImage } from './ResilientImage';
+import {
+  Facebook,
+  Instagram,
+  Linkedin,
+  Mail,
+  MapPin,
+  Menu,
+  Phone,
+  X,
+  Youtube,
+} from 'lucide-react';
+import { CONTACT_INFO, NAV_LINKS } from '../data/agencyData';
+import { BrandMark } from './DesignBits';
+
+const SOCIALS = [
+  { label: 'Facebook', href: 'https://facebook.com/visualhubz', Icon: Facebook },
+  { label: 'Instagram', href: 'https://instagram.com/visualhubz.studio', Icon: Instagram },
+  { label: 'LinkedIn', href: 'https://linkedin.com/company/visualhubz', Icon: Linkedin },
+  { label: 'YouTube', href: 'https://youtube.com/@visualhubz', Icon: Youtube },
+];
+
+function TopBar() {
+  return (
+    <div className="hidden md:block bg-surface-container border-b border-outline">
+      <div className="max-w-7xl mx-auto pl-gutter-lg flex items-stretch justify-between">
+        <div className="flex items-center gap-gutter-xl py-gutter-sm font-body text-label-sm text-on-surface-variant">
+          <a
+            href={CONTACT_INFO.phoneHref}
+            className="flex items-center gap-gutter-sm hover:text-luxury-gold transition-colors duration-state-change tabular-nums"
+          >
+            <Phone className="w-4 h-4 text-luxury-gold" aria-hidden="true" />
+            {CONTACT_INFO.phone}
+          </a>
+          <a
+            href={`mailto:${CONTACT_INFO.email}`}
+            className="flex items-center gap-gutter-sm hover:text-luxury-gold transition-colors duration-state-change"
+          >
+            <Mail className="w-4 h-4 text-luxury-gold" aria-hidden="true" />
+            {CONTACT_INFO.email}
+          </a>
+          <span className="hidden lg:flex items-center gap-gutter-sm">
+            <MapPin className="w-4 h-4 text-luxury-gold" aria-hidden="true" />
+            {CONTACT_INFO.location}
+          </span>
+        </div>
+        <div className="flex items-center gap-gutter-sm pl-gutter-xl pr-gutter-lg bg-luxury-gold [clip-path:polygon(24px_0,100%_0,100%_100%,0_100%)]">
+          {SOCIALS.map(({ label, href, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={label}
+              className="w-7 h-7 rounded-full bg-surface text-luxury-gold flex items-center justify-center hover:bg-electric-blue hover:text-on-primary transition-colors duration-state-change"
+            >
+              <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 interface SiteHeaderProps {
   activeSection: string;
@@ -25,19 +85,13 @@ export function SiteHeader({ activeSection }: SiteHeaderProps) {
       id="site-header"
       className="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-md border-b border-outline transition-colors duration-state-change"
     >
+      <TopBar />
       <div className="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
         <a
           href="#home"
           className="flex items-center gap-gutter-md shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan rounded"
         >
-          <div className="w-12 h-12 rounded-md overflow-hidden border border-outline-gold bg-surface-container shrink-0">
-            <ResilientImage
-              src={BRAND_IMAGES.logo}
-              alt="Visual Hubz VH Lens Monogram Logo"
-              fallbackTitle="VH"
-              className="w-full h-full object-cover"
-            />
-          </div>
+          <BrandMark />
           <div className="flex flex-col">
             <span className="font-headline text-title-lg text-on-surface tracking-wider leading-none whitespace-nowrap">
               VISUAL <span className="text-luxury-gold">HUBZ</span>
@@ -60,8 +114,8 @@ export function SiteHeader({ activeSection }: SiteHeaderProps) {
                 href={link.href}
                 className={`font-body text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan rounded px-1 py-0.5 ${
                   isActive
-                    ? 'text-neon-cyan'
-                    : 'text-on-surface-variant hover:text-neon-cyan'
+                    ? 'text-luxury-gold underline underline-offset-8 decoration-2'
+                    : 'text-on-surface-variant hover:text-luxury-gold'
                 }`}
               >
                 {link.label}
@@ -73,11 +127,9 @@ export function SiteHeader({ activeSection }: SiteHeaderProps) {
         <div className="flex items-center gap-gutter-sm shrink-0">
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-accent text-on-accent border border-luxury-gold hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold"
+            className="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-accent text-on-accent border border-luxury-gold hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold"
           >
-            <span className="font-body text-label-lg">
-              GET A FREE CONSULTATION
-            </span>
+            <span className="font-body text-label-lg">Get A Quote</span>
           </a>
 
           <button
