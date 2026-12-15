@@ -1,0 +1,1414 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VISUAL HUBZ — Capture. Create. Inspire. | Digital Marketing Agency</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d56adb4cb696dcd0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#087BFF',
+        'neon-cyan': '#00CFFF',
+        'luxury-gold': '#FFC928',
+        'primary': '#005BC0',
+        'on-primary': '#FFFFFF',
+        'accent': '#FFC928',
+        'on-accent': '#020817',
+        'surface': '#020817',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#071329',
+        'surface-container-high': '#0E1E3A',
+        'on-surface-variant': '#D5DCE8',
+        'outline': '#1E2F4D',
+        'outline-gold': '#664E0C',
+        'outline-blue': '#0A4A9E',
+        'success': '#10B981',
+        'on-success': '#020817',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Fira Code"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '64px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&amp;family=Instrument+Sans:wght@600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .reveal-on-scroll {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.5s cubic-bezier(0.2, 0, 0, 1), transform 0.5s cubic-bezier(0.2, 0, 0, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow { animation: none; }
+      .reveal-on-scroll { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-electric-blue selection:text-on-surface">
+  <div class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- STICKY NAVIGATION BAR -->
+    <header id="site-header" class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-md border-b border-outline transition-colors duration-state-change">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-gutter-md shrink-0 group">
+          <div class="w-12 h-12 rounded-md overflow-hidden border border-outline-gold bg-surface-container shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrApsKPP06BEE3NgbcxRRgWzVvs1X8wRN-BQdrQnxEf12iCaamf1LaU7gPfMLeMnc8XJosNHGTWnUM-NTXEIdZjODqyJbmV11rg9NrByiBRmQZf4YkPVtxKeBWj_qmXbByp-jKmVnnGDIR8K_hCIt6OpDyQOKlRDcnqGcrDCyCGA9bT4OvDxVZZLDsGwR1oCfXNwryX4tKPY2WbENFcVDnZtTQRzarWm3cA0khhBfSQDEU89J7VhL50Gti02" alt="Visual Hubz VH Lens Monogram Logo" class="w-full h-full object-cover" data-stitch-original-src="e4f1be162d2b36c0===../../uploads/4f9b6ff2-c003-4b7d-bad9-34ee47bee9c3-a56270.jpg">
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-surface tracking-wider leading-none" data-design-text-token="title-lg">
+              VISUAL <span class="text-luxury-gold">HUBZ</span>
+            </span>
+            <span class="font-label text-label-sm text-neon-cyan tracking-widest mt-1" data-design-text-token="label-sm">
+              DIGITAL MARKETING AGENCY
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#home" class="font-body text-label-lg text-on-surface-variant hover:text-neon-cyan transition-colors duration-state-change">Home</a>
+          <a href="#about" class="font-body text-label-lg text-on-surface-variant hover:text-neon-cyan transition-colors duration-state-change">About Us</a>
+          <a href="#services" class="font-body text-label-lg text-on-surface-variant hover:text-neon-cyan transition-colors duration-state-change">Services</a>
+          <a href="#portfolio" class="font-body text-label-lg text-on-surface-variant hover:text-neon-cyan transition-colors duration-state-change">Portfolio</a>
+          <a href="#pricing" class="font-body text-label-lg text-on-surface-variant hover:text-neon-cyan transition-colors duration-state-change">Pricing</a>
+          <a href="#contact" class="font-body text-label-lg text-on-surface-variant hover:text-neon-cyan transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#contact" data-component-id="button-accent" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-accent text-on-accent border border-luxury-gold hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">GET A FREE CONSULTATION</span>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center p-gutter-sm rounded bg-surface-container text-on-surface border border-outline-blue hover:border-neon-cyan transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-nav-drawer" hidden class="lg:hidden bg-surface-container border-t border-outline px-gutter-lg py-gutter-lg">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-md">
+          <a href="#home" class="mobile-nav-link font-body text-title-md text-on-surface hover:text-neon-cyan">Home</a>
+          <a href="#about" class="mobile-nav-link font-body text-title-md text-on-surface hover:text-neon-cyan">About Us</a>
+          <a href="#services" class="mobile-nav-link font-body text-title-md text-on-surface hover:text-neon-cyan">Services</a>
+          <a href="#portfolio" class="mobile-nav-link font-body text-title-md text-on-surface hover:text-neon-cyan">Portfolio</a>
+          <a href="#pricing" class="mobile-nav-link font-body text-title-md text-on-surface hover:text-neon-cyan">Pricing</a>
+          <a href="#contact" class="mobile-nav-link font-body text-title-md text-on-surface hover:text-neon-cyan">Contact</a>
+          <a href="#contact" data-component-id="button-accent" data-component-type="button" data-component-variant="primary" class="mobile-nav-link mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-accent text-on-accent border border-luxury-gold">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">GET A FREE CONSULTATION</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- HERO SECTION -->
+      <section id="home" class="relative py-section lg:py-section-lg bg-surface border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-blue">
+              <span class="material-symbols-outlined text-neon-cyan text-label-lg" aria-hidden="true">camera</span>
+              <span class="font-label text-label-sm text-neon-cyan tracking-widest" data-design-text-token="label-sm">CAPTURE. CREATE. INSPIRE.</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              WE CREATE <span class="text-electric-blue">DIGITAL EXPERIENCES</span> THAT <span class="text-luxury-gold">DRIVE RESULTS.</span>
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              We are a full-service digital marketing agency helping businesses build powerful brands, attract the right audience, and grow faster in the digital world.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-primary text-on-primary border border-electric-blue hover:bg-electric-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">LET&#39;S GROW YOUR BRAND</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="#services" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-surface-container text-on-surface border border-outline-blue hover:border-neon-cyan transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">EXPLORE OUR SERVICES</span>
+              </a>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="pt-gutter-md border-t border-outline flex flex-wrap items-center gap-gutter-lg">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-luxury-gold text-title-lg" aria-hidden="true">verified</span>
+                <span class="font-body text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Creative Excellence</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">trending_up</span>
+                <span class="font-body text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Result-Driven Strategy</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-electric-blue text-title-lg" aria-hidden="true">support_agent</span>
+                <span class="font-body text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Dedicated Support</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-xl bg-surface-container border border-outline-blue p-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBukYsjI7lAhcR1040phWoouOJ8rU4d3UcTBF0idZ1NQa4UvIpVfb2gSaLdcnRqb2cBdOKV9RuZ8pZHzigzY9NPn0nc8qo_cV0wn3iDsaWVacrvKoQfQCKzXdEl86hUITQqgIJco7-7rVpwe8_HHAREho4FrBhgZGW1WODQnqwmli7nazYSKJGUvmEXkPOGBA-B8ZUaYazEmKgDbx4FG4yE8C_hh9xpD_inuTPFYjF2hTuSua4cuJdpclszoWxwV9BW" alt="Visual Hubz digital marketing analytics dashboard on laptop and social media showcase on smartphone" class="w-full h-auto rounded-lg object-cover" data-stitch-original-src="df23541c9ec09805===../../images/hero_dashboard_showcase.jpg">
+
+              <!-- Floating Analytics Card Top-Left -->
+              <div class="hidden sm:flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-lg bg-surface-container-high/95 backdrop-blur-md border border-outline-blue absolute -top-gutter-md -left-gutter-md animate-float-slow">
+                <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">insights</span>
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-lg text-on-surface tabular-nums">+240%</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">ORGANIC REACH</span>
+                </div>
+              </div>
+
+              <!-- Floating Analytics Card Bottom-Right -->
+              <div class="hidden sm:flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-lg bg-surface-container-high/95 backdrop-blur-md border border-outline-gold absolute -bottom-gutter-md -right-gutter-md animate-float-slow">
+                <span class="material-symbols-outlined text-luxury-gold text-headline-md" aria-hidden="true">workspace_premium</span>
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-lg text-luxury-gold tabular-nums">4.8x ROAS</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">AD PERFORMANCE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT US SECTION -->
+      <section id="about" class="py-section lg:py-section-lg bg-surface-container border-b border-outline reveal-on-scroll">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left Photo -->
+          <div class="lg:col-span-6 relative">
+            <div class="rounded-xl overflow-hidden border border-outline-blue bg-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_1ntWTfBBFVThZAjzxexIf-mcA5u6Wujk58AdZ3WE63gZ43pk_LDA1DdJwUCGTSUyTXKhtOX-uHaXHFoG_SRZ1WnvYsdHl2QVAVnXP43TCplC1UHjZScU5m_XMoSOU0RzTI5Q6DWN5tW-50UylG-BPeE0t3hMsxbViUcmaOUfAryvgqikrw2cGwTQ-WL_pgDVbKL8Zrbv3P_UwdhM0_SjoLa4Cqh8CEN6fJkNPO6hblRasZ2L1t98V2AJLVyMHxs" alt="Visual Hubz creative team collaborating inside a modern dark-navy digital studio" class="w-full h-96 object-cover" data-stitch-original-src="1b9c3af8904041aa===../../images/about_agency_workspace.jpg">
+            </div>
+            <div class="mt-gutter-md flex items-center gap-gutter-md p-gutter-md rounded-lg bg-surface border border-outline-gold">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrApsKPP06BEE3NgbcxRRgWzVvs1X8wRN-BQdrQnxEf12iCaamf1LaU7gPfMLeMnc8XJosNHGTWnUM-NTXEIdZjODqyJbmV11rg9NrByiBRmQZf4YkPVtxKeBWj_qmXbByp-jKmVnnGDIR8K_hCIt6OpDyQOKlRDcnqGcrDCyCGA9bT4OvDxVZZLDsGwR1oCfXNwryX4tKPY2WbENFcVDnZtTQRzarWm3cA0khhBfSQDEU89J7VhL50Gti02" alt="Visual Hubz Emblem" class="w-12 h-12 rounded object-cover shrink-0" data-stitch-original-src="e4f1be162d2b36c0===../../uploads/4f9b6ff2-c003-4b7d-bad9-34ee47bee9c3-a56270.jpg">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                <span class="text-luxury-gold font-semibold">YOUR VISION. OUR CREATIVITY.</span> REAL DIGITAL GROWTH.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Content & Stats -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-neon-cyan tracking-widest" data-design-text-token="label-sm">ABOUT VISUAL HUBZ</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                WE TURN IDEAS INTO <span class="text-luxury-gold">DIGITAL IMPACT.</span>
+              </h2>
+            </div>
+
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              At Visual Hubz, we combine creativity, strategy, and technology to help businesses stand out in a competitive digital landscape. From branding and creative content to digital marketing and website development, we provide solutions that build visibility, strengthen brands, and generate measurable growth.
+            </p>
+
+            <!-- Key Benefits -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm p-gutter-md rounded-lg bg-surface border border-outline">
+                <span class="material-symbols-outlined text-electric-blue text-title-lg shrink-0" aria-hidden="true">auto_awesome</span>
+                <span class="font-body text-body-md text-on-surface">Full-stack brand identity &amp; performance marketing</span>
+              </div>
+              <div class="flex items-start gap-gutter-sm p-gutter-md rounded-lg bg-surface border border-outline">
+                <span class="material-symbols-outlined text-luxury-gold text-title-lg shrink-0" aria-hidden="true">analytics</span>
+                <span class="font-body text-body-md text-on-surface">Transparent analytics &amp; ROI-focused execution</span>
+              </div>
+            </div>
+
+            <!-- 4 Animated Statistics -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md pt-gutter-sm">
+              <div class="p-gutter-md rounded-lg bg-surface border border-outline-blue text-center">
+                <div class="font-headline text-headline-md text-neon-cyan tabular-nums counter-value" data-target="100" data-suffix="+">100+</div>
+                <div class="font-body text-body-md text-on-surface-variant mt-1">Creative Projects</div>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-surface border border-outline-gold text-center">
+                <div class="font-headline text-headline-md text-luxury-gold tabular-nums counter-value" data-target="50" data-suffix="+">50+</div>
+                <div class="font-body text-body-md text-on-surface-variant mt-1">Happy Clients</div>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-surface border border-outline-blue text-center">
+                <div class="font-headline text-headline-md text-electric-blue tabular-nums counter-value" data-target="10" data-suffix="+">10+</div>
+                <div class="font-body text-body-md text-on-surface-variant mt-1">Digital Services</div>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-surface border border-outline-gold text-center">
+                <div class="font-headline text-headline-md text-luxury-gold tabular-nums counter-value" data-target="95" data-suffix="%">95%</div>
+                <div class="font-body text-body-md text-on-surface-variant mt-1">Client Satisfaction</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES SECTION (8 CATEGORIES) -->
+      <section id="services" class="py-section lg:py-section-lg bg-surface border-b border-outline reveal-on-scroll">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-label text-label-sm text-luxury-gold tracking-widest" data-design-text-token="label-sm">WHAT WE DO BEST</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                OUR COMPLETE <span class="text-electric-blue">DIGITAL MARKETING</span> SERVICES
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md" data-design-text-token="body-md">
+              Eight specialized creative and performance disciplines engineered to elevate your brand and convert attention into revenue.
+            </p>
+          </div>
+
+          <!-- 8 Service Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- 01. GRAPHIC DESIGN -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline hover:border-electric-blue transition-colors duration-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md border border-outline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3riXRVcscS96jZiRHAo4_vbwgilzOBoIN9xt16Ww69qqQMvgK3MWda99U-Zn0p1EOGoVbZdp7J6-wcMI-skNgF7w566_AW262g_K45GQoAmEHiUrAi2jCCHz9dKWtLVEv1DS47v-R0bW55cyvw99kiwVAMcvj2MtK659jNBbRf2DExYDuR7lYOkEPmX_ARI3es2oNBFbTCqkrVc8qyyYtY9Hedw03kMrm-pSXmBOiDrz0NgUmi1_R4P5VYHxTKsI" alt="Luxury brand identity, business cards, and packaging mockups" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="b8f22cde9c0fda2a===../../images/service_graphic_design.jpg">
+                </div>
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">palette</span>
+                    <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">GRAPHIC DESIGN</h3>
+                  </div>
+                  <span class="font-label text-label-sm text-luxury-gold" data-design-text-token="label-sm">01</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Creative designs that communicate your brand and make your business unforgettable.
+                </p>
+              </div>
+              <ul class="pt-gutter-sm border-t border-outline grid grid-cols-2 gap-x-gutter-sm gap-y-gutter-xs font-body text-label-sm text-on-surface-variant">
+                <li>• Logo Design</li>
+                <li>• Brand Identity</li>
+                <li>• Corporate Identity</li>
+                <li>• Brand Guidelines</li>
+                <li>• Packaging Design</li>
+                <li>• Business Cards</li>
+                <li>• Brochure Design</li>
+                <li>• Social Creatives</li>
+              </ul>
+            </article>
+
+            <!-- 02. VIDEO EDITING & REELS CREATION -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline hover:border-luxury-gold transition-colors duration-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md border border-outline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvM3C0GHA9XhoH_rG8D-MO4Vg_o3C9YGND2zn7-T-IDOOqBCx8KqQgtjL7CNbuxALTJFaEZGUFC0QlEw2F9fu08IG8vAD8wJghElCdZtBayKQwiziCzx0cVeXO4WxzUAaoqwo9Tio_FBgwEx1a4y5CnXi_DHwxP2P91VtmQjEr-3HmwXVitAiD_asXPEnV-v0q7mGrYhMzl5H1L7W5reHStJ_8RAMuR8Wu59RgqEBKQokYTVXwHjlgLsZzwq8R7Jk" alt="Professional video editing workstation with color-graded timeline" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="c8be6adc030d97b8===../../images/service_video_editing.jpg">
+                </div>
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-luxury-gold text-title-lg" aria-hidden="true">movie_edit</span>
+                    <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">VIDEO EDITING &amp; REELS</h3>
+                  </div>
+                  <span class="font-label text-label-sm text-luxury-gold" data-design-text-token="label-sm">02</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  We turn your raw footage into engaging visual stories that connect, inspire, and convert.
+                </p>
+              </div>
+              <ul class="pt-gutter-sm border-t border-outline grid grid-cols-2 gap-x-gutter-sm gap-y-gutter-xs font-body text-label-sm text-on-surface-variant">
+                <li>• Social Media Reels</li>
+                <li>• Promo Videos</li>
+                <li>• YouTube Editing</li>
+                <li>• Corporate Videos</li>
+                <li>• Motion Graphics</li>
+                <li>• Animation</li>
+                <li>• Music Videos</li>
+                <li>• Short-Form</li>
+              </ul>
+            </article>
+
+            <!-- 03. PRODUCT PHOTOSHOOTS -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline hover:border-electric-blue transition-colors duration-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md border border-outline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBicz2JIjwZ8vcbDxHlabENR3HuHDPt8BrQeIJ7rzdTsLP-djQpHOeagwbVruVc0HPCQYML9MBBclFDjiTy9b4b_vGsknLiage80OoscnYCgYvqGXtltDiVXZFdCJde_PJ7fBm_02XdfTxp1FqXyBMy4AWKVO-9BXtKti_gdfpXXYxjF7li5PV0F4mFeAVAwuW1RSvUTBhlBpMuZJQWmVeSXkOllcHHu0Xcp9KFnAL8vP3BvzWCJ1K0fUBpec_Kndo" alt="Commercial studio product photography setup with luxury lighting" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="39be06e1cc1ebed1===../../images/service_product_photo.jpg">
+                </div>
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">photo_camera</span>
+                    <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">PRODUCT PHOTOSHOOTS</h3>
+                  </div>
+                  <span class="font-label text-label-sm text-luxury-gold" data-design-text-token="label-sm">03</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  High-quality product photography that showcases your products in the best light.
+                </p>
+              </div>
+              <ul class="pt-gutter-sm border-t border-outline grid grid-cols-2 gap-x-gutter-sm gap-y-gutter-xs font-body text-label-sm text-on-surface-variant">
+                <li>• Product Shots</li>
+                <li>• E-commerce</li>
+                <li>• Lifestyle</li>
+                <li>• Jewellery</li>
+                <li>• Food Styling</li>
+                <li>• Interior Shoots</li>
+              </ul>
+            </article>
+
+            <!-- 04. SOCIAL MEDIA MARKETING -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline hover:border-luxury-gold transition-colors duration-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md border border-outline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOdVCiXQ2YyDVH3TYFEuqtX5YzrrmPj5MRhp9qmCSQvDLFkL4NfuqKgjzsKImVh8gwZVuLeIV2eicaEJmphyTHGAWbR-dh-4gEDb0KCfkcatjP5FUf_JxmwRRnf7z3eEdV8JZbQrIS7Q2Lxg8nXQ0WSDD1HoNabMjLIuH8D-6fje7GR5UgySCiA9KbDNZsQo3E-l-0mHD9FTNVeJzZkTjtoWSvjGnzulolrbMmEvkp5crPquIlXttga6YRAFzwDg" alt="Smartphone displaying social media engagement and campaign growth" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="e27beec39b0d3c4c===../../images/service_social_media.jpg">
+                </div>
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-luxury-gold text-title-lg" aria-hidden="true">share</span>
+                    <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">SOCIAL MEDIA MARKETING</h3>
+                  </div>
+                  <span class="font-label text-label-sm text-luxury-gold" data-design-text-token="label-sm">04</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Build a powerful social presence, engage the right audience, and drive measurable growth.
+                </p>
+              </div>
+              <ul class="pt-gutter-sm border-t border-outline grid grid-cols-2 gap-x-gutter-sm gap-y-gutter-xs font-body text-label-sm text-on-surface-variant">
+                <li>• Social Strategy</li>
+                <li>• Content Creation</li>
+                <li>• Instagram Growth</li>
+                <li>• Facebook Growth</li>
+                <li>• Paid Social Ads</li>
+                <li>• Community Mgmt</li>
+                <li>• Analytics</li>
+                <li>• Hashtag Research</li>
+              </ul>
+            </article>
+
+            <!-- 05. WEBSITE DESIGN & DEVELOPMENT -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline hover:border-electric-blue transition-colors duration-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md border border-outline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNA2g1h1jU_Aprww0acGalRrvbCtpscctTfehDMogDM2C8b8zqFPRPlbJNzZfRIBKtL9TUDp0-kmR_RyHzBk1XskVHepN_hUIL43txJUvlvtS43DEJm5Ch6vV0g00ggxKryWbc4V4DZroexQhtThlTqaRFNFuM8sicWBt1W5AfdsNLgUrs1sIb-cPJttst0xDCjTlcPGqBhdUlVGEosaxjrAd1BMI9SKQ3U_W6ODlAfLYjBFibHQN6Xg0i2z4" alt="Laptop and tablet showing responsive website design" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="5680257d4075ba27===../../images/service_web_design.jpg">
+                </div>
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">devices</span>
+                    <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">WEB DESIGN &amp; DEV</h3>
+                  </div>
+                  <span class="font-label text-label-sm text-luxury-gold" data-design-text-token="label-sm">05</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  We build powerful, responsive websites that turn visitors into customers.
+                </p>
+              </div>
+              <ul class="pt-gutter-sm border-t border-outline grid grid-cols-2 gap-x-gutter-sm gap-y-gutter-xs font-body text-label-sm text-on-surface-variant">
+                <li>• Business Sites</li>
+                <li>• E-commerce</li>
+                <li>• Landing Pages</li>
+                <li>• UI/UX Design</li>
+                <li>• WordPress Dev</li>
+                <li>• Responsive UI</li>
+                <li>• Maintenance</li>
+                <li>• Redesigns</li>
+              </ul>
+            </article>
+
+            <!-- 06. SEO – SEARCH ENGINE OPTIMIZATION -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline hover:border-luxury-gold transition-colors duration-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md border border-outline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBaiVNT_GkTVverlATL0o3RFStc8HtudKQdHcHhNEyAxWDIxIO0_q1WEmTK2pjfFWBJxgI_QmEka9MOl0wUzZyL8qY_nMcGjzS_lB1oIjQLvTXACpjSmGUcTMrakggplv1VcKoBEfJIdL_n5gPE1jhWUQ_O62BpOdN009765_nazh0U7IA_dfJgIwxfpmoKgHPCfLaau-O2Nwpfr2-jTWi7a7rRbOqSHTyu5PErRZd7RgVTGtbHwljrmGc" alt="Search engine optimization ranking curves and analytics" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="0c7fd24bc7d89408===../../images/service_seo_ads.jpg">
+                </div>
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-luxury-gold text-title-lg" aria-hidden="true">search_insights</span>
+                    <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">SEO OPTIMIZATION</h3>
+                  </div>
+                  <span class="font-label text-label-sm text-luxury-gold" data-design-text-token="label-sm">06</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Improve search rankings, attract quality traffic, and grow your organic visibility.
+                </p>
+              </div>
+              <ul class="pt-gutter-sm border-t border-outline grid grid-cols-2 gap-x-gutter-sm gap-y-gutter-xs font-body text-label-sm text-on-surface-variant">
+                <li>• Technical SEO</li>
+                <li>• On-Page SEO</li>
+                <li>• Off-Page SEO</li>
+                <li>• Keyword Research</li>
+                <li>• Local SEO</li>
+                <li>• Website Audits</li>
+                <li>• Content Strategy</li>
+              </ul>
+            </article>
+
+            <!-- 07. GOOGLE & META ADS -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline hover:border-electric-blue transition-colors duration-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md border border-outline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBukYsjI7lAhcR1040phWoouOJ8rU4d3UcTBF0idZ1NQa4UvIpVfb2gSaLdcnRqb2cBdOKV9RuZ8pZHzigzY9NPn0nc8qo_cV0wn3iDsaWVacrvKoQfQCKzXdEl86hUITQqgIJco7-7rVpwe8_HHAREho4FrBhgZGW1WODQnqwmli7nazYSKJGUvmEXkPOGBA-B8ZUaYazEmKgDbx4FG4yE8C_hh9xpD_inuTPFYjF2hTuSua4cuJdpclszoWxwV9BW" alt="Google and Meta paid advertising campaign ROI dashboard" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="df23541c9ec09805===../../images/hero_dashboard_showcase.jpg">
+                </div>
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">campaign</span>
+                    <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">GOOGLE &amp; META ADS</h3>
+                  </div>
+                  <span class="font-label text-label-sm text-luxury-gold" data-design-text-token="label-sm">07</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Reach ideal customers with targeted advertising campaigns built to maximize ROI.
+                </p>
+              </div>
+              <ul class="pt-gutter-sm border-t border-outline grid grid-cols-2 gap-x-gutter-sm gap-y-gutter-xs font-body text-label-sm text-on-surface-variant">
+                <li>• Google Search</li>
+                <li>• Display Ads</li>
+                <li>• YouTube Ads</li>
+                <li>• Facebook Ads</li>
+                <li>• Instagram Ads</li>
+                <li>• Lead Gen</li>
+                <li>• Optimization</li>
+                <li>• Tracking</li>
+              </ul>
+            </article>
+
+            <!-- 08. CONTENT & EMAIL MARKETING -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline hover:border-luxury-gold transition-colors duration-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md border border-outline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOdVCiXQ2YyDVH3TYFEuqtX5YzrrmPj5MRhp9qmCSQvDLFkL4NfuqKgjzsKImVh8gwZVuLeIV2eicaEJmphyTHGAWbR-dh-4gEDb0KCfkcatjP5FUf_JxmwRRnf7z3eEdV8JZbQrIS7Q2Lxg8nXQ0WSDD1HoNabMjLIuH8D-6fje7GR5UgySCiA9KbDNZsQo3E-l-0mHD9FTNVeJzZkTjtoWSvjGnzulolrbMmEvkp5crPquIlXttga6YRAFzwDg" alt="Strategic content calendar and email automation campaigns" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="e27beec39b0d3c4c===../../images/service_social_media.jpg">
+                </div>
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-luxury-gold text-title-lg" aria-hidden="true">mark_email_read</span>
+                    <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">CONTENT &amp; EMAIL</h3>
+                  </div>
+                  <span class="font-label text-label-sm text-luxury-gold" data-design-text-token="label-sm">08</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Build meaningful customer relationships through strategic content and personalized marketing.
+                </p>
+              </div>
+              <ul class="pt-gutter-sm border-t border-outline grid grid-cols-2 gap-x-gutter-sm gap-y-gutter-xs font-body text-label-sm text-on-surface-variant">
+                <li>• Content Strategy</li>
+                <li>• Website Copy</li>
+                <li>• Blog Writing</li>
+                <li>• Email Campaigns</li>
+                <li>• Newsletters</li>
+                <li>• Automation</li>
+                <li>• Lead Nurturing</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY CHOOSE VISUAL HUBZ -->
+      <section class="py-section lg:py-section-lg bg-surface-container border-b border-outline reveal-on-scroll">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-neon-cyan tracking-widest" data-design-text-token="label-sm">THE AGENCY ADVANTAGE</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              WHY BRANDS CHOOSE <span class="text-luxury-gold">VISUAL HUBZ</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <div class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface border border-outline hover:border-electric-blue transition-colors duration-surface-enter">
+              <div class="w-12 h-12 rounded-lg bg-surface-container border border-outline-blue flex items-center justify-center">
+                <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">diamond</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface">CREATIVE EXCELLENCE</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Unique ideas and innovative designs that make your brand stand out in crowded markets.</p>
+            </div>
+
+            <div class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface border border-outline hover:border-luxury-gold transition-colors duration-surface-enter">
+              <div class="w-12 h-12 rounded-lg bg-surface-container border border-outline-gold flex items-center justify-center">
+                <span class="material-symbols-outlined text-luxury-gold text-headline-md" aria-hidden="true">query_stats</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface">RESULT-DRIVEN STRATEGY</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Marketing strategies focused on measurable business growth, qualified leads, and ROI.</p>
+            </div>
+
+            <div class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface border border-outline hover:border-electric-blue transition-colors duration-surface-enter">
+              <div class="w-12 h-12 rounded-lg bg-surface-container border border-outline-blue flex items-center justify-center">
+                <span class="material-symbols-outlined text-electric-blue text-headline-md" aria-hidden="true">groups</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface">PROFESSIONAL TEAM</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Creative specialists, filmmakers, and growth marketers committed to delivering quality work.</p>
+            </div>
+
+            <div class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface border border-outline hover:border-luxury-gold transition-colors duration-surface-enter">
+              <div class="w-12 h-12 rounded-lg bg-surface-container border border-outline-gold flex items-center justify-center">
+                <span class="material-symbols-outlined text-luxury-gold text-headline-md" aria-hidden="true">tune</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface">CUSTOMIZED SOLUTIONS</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Tailored digital solutions crafted specifically around your industry and business objectives.</p>
+            </div>
+
+            <div class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface border border-outline hover:border-electric-blue transition-colors duration-surface-enter">
+              <div class="w-12 h-12 rounded-lg bg-surface-container border border-outline-blue flex items-center justify-center">
+                <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">schedule</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface">ON-TIME DELIVERY</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Structured project management and timely execution so your campaigns launch right on schedule.</p>
+            </div>
+
+            <div class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface border border-outline hover:border-luxury-gold transition-colors duration-surface-enter">
+              <div class="w-12 h-12 rounded-lg bg-surface-container border border-outline-gold flex items-center justify-center">
+                <span class="material-symbols-outlined text-luxury-gold text-headline-md" aria-hidden="true">handshake</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface">CONTINUOUS SUPPORT</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Reliable assistance, proactive optimization, and long-term digital growth partnership.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OUR WORK PROCESS -->
+      <section class="py-section lg:py-section-lg bg-surface border-b border-outline reveal-on-scroll">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-luxury-gold tracking-widest" data-design-text-token="label-sm">HOW WE WORK</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              FROM IDEAS TO IMPACT – <span class="text-electric-blue">OUR PROCESS</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-md items-stretch">
+            <div class="flex flex-col items-center text-center gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container border border-outline-blue">
+              <div class="w-12 h-12 rounded-full bg-surface border border-neon-cyan flex items-center justify-center">
+                <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">explore</span>
+              </div>
+              <span class="font-label text-label-sm text-luxury-gold">01 – DISCOVER</span>
+              <p class="font-body text-body-md text-on-surface-variant">Understand your business, audience, and goals.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container border border-outline-gold">
+              <div class="w-12 h-12 rounded-full bg-surface border border-luxury-gold flex items-center justify-center">
+                <span class="material-symbols-outlined text-luxury-gold text-title-lg" aria-hidden="true">architecture</span>
+              </div>
+              <span class="font-label text-label-sm text-luxury-gold">02 – STRATEGIZE</span>
+              <p class="font-body text-body-md text-on-surface-variant">Build a customized creative and marketing strategy.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container border border-outline-blue">
+              <div class="w-12 h-12 rounded-full bg-surface border border-neon-cyan flex items-center justify-center">
+                <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">brush</span>
+              </div>
+              <span class="font-label text-label-sm text-luxury-gold">03 – CREATE</span>
+              <p class="font-body text-body-md text-on-surface-variant">Develop engaging content, designs, and digital assets.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container border border-outline-gold">
+              <div class="w-12 h-12 rounded-full bg-surface border border-luxury-gold flex items-center justify-center">
+                <span class="material-symbols-outlined text-luxury-gold text-title-lg" aria-hidden="true">rocket_launch</span>
+              </div>
+              <span class="font-label text-label-sm text-luxury-gold">04 – IMPLEMENT</span>
+              <p class="font-body text-body-md text-on-surface-variant">Launch campaigns and execute digital solutions.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container border border-outline-blue">
+              <div class="w-12 h-12 rounded-full bg-surface border border-neon-cyan flex items-center justify-center">
+                <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">speed</span>
+              </div>
+              <span class="font-label text-label-sm text-luxury-gold">05 – OPTIMIZE</span>
+              <p class="font-body text-body-md text-on-surface-variant">Analyze performance and improve results.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container border border-outline-gold">
+              <div class="w-12 h-12 rounded-full bg-surface border border-luxury-gold flex items-center justify-center">
+                <span class="material-symbols-outlined text-luxury-gold text-title-lg" aria-hidden="true">trending_up</span>
+              </div>
+              <span class="font-label text-label-sm text-luxury-gold">06 – GROW</span>
+              <p class="font-body text-body-md text-on-surface-variant">Deliver measurable outcomes and continuous improvement.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTFOLIO / OUR CREATIVE WORK -->
+      <section id="portfolio" class="py-section lg:py-section-lg bg-surface-container border-b border-outline reveal-on-scroll">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-neon-cyan tracking-widest" data-design-text-token="label-sm">OUR CREATIVE WORK</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                CREATIVITY THAT SPEAKS FOR <span class="text-luxury-gold">YOUR BRAND.</span>
+              </h2>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Portfolio Categories">
+              <button type="button" data-filter="all" class="portfolio-filter-btn px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary border border-electric-blue font-body text-label-lg transition-colors duration-state-change">All Projects</button>
+              <button type="button" data-filter="graphic-design" class="portfolio-filter-btn px-gutter-md py-gutter-sm rounded-full bg-surface text-on-surface-variant border border-outline hover:border-neon-cyan font-body text-label-lg transition-colors duration-state-change">Graphic Design</button>
+              <button type="button" data-filter="social-media" class="portfolio-filter-btn px-gutter-md py-gutter-sm rounded-full bg-surface text-on-surface-variant border border-outline hover:border-neon-cyan font-body text-label-lg transition-colors duration-state-change">Social Media</button>
+              <button type="button" data-filter="video-editing" class="portfolio-filter-btn px-gutter-md py-gutter-sm rounded-full bg-surface text-on-surface-variant border border-outline hover:border-neon-cyan font-body text-label-lg transition-colors duration-state-change">Video Editing</button>
+              <button type="button" data-filter="product-photography" class="portfolio-filter-btn px-gutter-md py-gutter-sm rounded-full bg-surface text-on-surface-variant border border-outline hover:border-neon-cyan font-body text-label-lg transition-colors duration-state-change">Product Photography</button>
+              <button type="button" data-filter="website-design" class="portfolio-filter-btn px-gutter-md py-gutter-sm rounded-full bg-surface text-on-surface-variant border border-outline hover:border-neon-cyan font-body text-label-lg transition-colors duration-state-change">Website Design</button>
+              <button type="button" data-filter="advertising" class="portfolio-filter-btn px-gutter-md py-gutter-sm rounded-full bg-surface text-on-surface-variant border border-outline hover:border-neon-cyan font-body text-label-lg transition-colors duration-state-change">Advertising Campaigns</button>
+            </div>
+          </div>
+
+          <!-- Portfolio Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+            <!-- Project 1 -->
+            <article data-category="graphic-design" class="portfolio-item group relative overflow-hidden rounded-xl bg-surface border border-outline hover:border-luxury-gold transition-colors duration-surface-enter">
+              <div class="overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4zbQzmez1lP20r_fq6-U8KyuYcsj647peUXZI2c1FDU_3SMo874oCrVv8L3p-mZrrzGyosccKBPg40aM4MMlWSW0CVstvTg_4DvykAX4c95QTv6U5GjlT6aY64ZS4n_tqf4CgTms-Uv5BAvilVAbe-HrccEjAXpwVx5xpzuS6fQTuquXEv1nu2Ct9E1n9SaT0DGa2LilfFW3PuTdxb1-xRQiQzEBB4GVks4RbJyY3SnblYKDFfUEbokT-PqY" alt="Aurelia Luxury Skincare Packaging &amp; Brand Identity" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="97bab6826935e3de===../../images/portfolio_packaging.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-luxury-gold">GRAPHIC DESIGN</span>
+                <h3 class="font-headline text-title-lg text-on-surface">Aurelia Luxury Brand Identity &amp; Packaging</h3>
+                <button type="button" data-project-title="Aurelia Luxury Brand Identity &amp; Packaging" data-project-cat="Graphic Design" data-project-desc="Complete visual identity, metallic gold foil packaging, and corporate brand guidelines for a luxury skincare house." class="view-project-btn self-start inline-flex items-center gap-gutter-xs font-body text-label-lg text-neon-cyan hover:text-luxury-gold mt-gutter-xs">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article data-category="social-media" class="portfolio-item group relative overflow-hidden rounded-xl bg-surface border border-outline hover:border-electric-blue transition-colors duration-surface-enter">
+              <div class="overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBr0W3OElu3hhcDneBCb6abVlpvLHBFtW5m2naLCci_TAoiGPw0Cj-lnl5wCAY3WLVRuB1AxcwLxEceMHJgAAsXo6fR_UhDQWQzbI8agb594PbonUgYCa8E4Xk4kvZ8lSHNLYla4YYTtx3G6vs206GfjV_qmjKgyD-Si0QyGiS8Nrd50xhNJz268e3SROMRlg1bop9ossrZtGzjXa7QPptRxaurF3dpvBdLr5aJnB2ULeKoEs6SlquYou2Rf3B3wg" alt="Saffron &amp; Ember Restaurant Promotional Campaign" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="0a4e4f1bbf448b9c===../../images/portfolio_restaurant.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-neon-cyan">SOCIAL MEDIA</span>
+                <h3 class="font-headline text-title-lg text-on-surface">Saffron &amp; Ember Dining Promo Campaign</h3>
+                <button type="button" data-project-title="Saffron &amp; Ember Dining Promo Campaign" data-project-cat="Social Media" data-project-desc="High-converting Instagram carousel series, restaurant promotional posters, and local table-booking ad funnel." class="view-project-btn self-start inline-flex items-center gap-gutter-xs font-body text-label-lg text-neon-cyan hover:text-luxury-gold mt-gutter-xs">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article data-category="website-design" class="portfolio-item group relative overflow-hidden rounded-xl bg-surface border border-outline hover:border-luxury-gold transition-colors duration-surface-enter">
+              <div class="overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNA2g1h1jU_Aprww0acGalRrvbCtpscctTfehDMogDM2C8b8zqFPRPlbJNzZfRIBKtL9TUDp0-kmR_RyHzBk1XskVHepN_hUIL43txJUvlvtS43DEJm5Ch6vV0g00ggxKryWbc4V4DZroexQhtThlTqaRFNFuM8sicWBt1W5AfdsNLgUrs1sIb-cPJttst0xDCjTlcPGqBhdUlVGEosaxjrAd1BMI9SKQ3U_W6ODlAfLYjBFibHQN6Xg0i2z4" alt="NexaPay FinTech Responsive Website Design" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="5680257d4075ba27===../../images/service_web_design.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-luxury-gold">WEBSITE DESIGN</span>
+                <h3 class="font-headline text-title-lg text-on-surface">NexaPay FinTech Web Platform &amp; UI/UX</h3>
+                <button type="button" data-project-title="NexaPay FinTech Web Platform &amp; UI/UX" data-project-cat="Website Design" data-project-desc="Responsive SaaS marketing website and interactive product tour built for enterprise conversion." class="view-project-btn self-start inline-flex items-center gap-gutter-xs font-body text-label-lg text-neon-cyan hover:text-luxury-gold mt-gutter-xs">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Project 4 -->
+            <article data-category="product-photography" class="portfolio-item group relative overflow-hidden rounded-xl bg-surface border border-outline hover:border-electric-blue transition-colors duration-surface-enter">
+              <div class="overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBicz2JIjwZ8vcbDxHlabENR3HuHDPt8BrQeIJ7rzdTsLP-djQpHOeagwbVruVc0HPCQYML9MBBclFDjiTy9b4b_vGsknLiage80OoscnYCgYvqGXtltDiVXZFdCJde_PJ7fBm_02XdfTxp1FqXyBMy4AWKVO-9BXtKti_gdfpXXYxjF7li5PV0F4mFeAVAwuW1RSvUTBhlBpMuZJQWmVeSXkOllcHHu0Xcp9KFnAL8vP3BvzWCJ1K0fUBpec_Kndo" alt="ChronoVibe Luxury Watch Studio Photoshoot" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="39be06e1cc1ebed1===../../images/service_product_photo.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-neon-cyan">PRODUCT PHOTOGRAPHY</span>
+                <h3 class="font-headline text-title-lg text-on-surface">ChronoVibe Timepiece Studio Shoot</h3>
+                <button type="button" data-project-title="ChronoVibe Timepiece Studio Shoot" data-project-cat="Product Photography" data-project-desc="Dramatic dark-slate commercial macro photography for e-commerce storefront and billboard launch." class="view-project-btn self-start inline-flex items-center gap-gutter-xs font-body text-label-lg text-neon-cyan hover:text-luxury-gold mt-gutter-xs">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Project 5 -->
+            <article data-category="video-editing" class="portfolio-item group relative overflow-hidden rounded-xl bg-surface border border-outline hover:border-luxury-gold transition-colors duration-surface-enter">
+              <div class="overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvM3C0GHA9XhoH_rG8D-MO4Vg_o3C9YGND2zn7-T-IDOOqBCx8KqQgtjL7CNbuxALTJFaEZGUFC0QlEw2F9fu08IG8vAD8wJghElCdZtBayKQwiziCzx0cVeXO4WxzUAaoqwo9Tio_FBgwEx1a4y5CnXi_DHwxP2P91VtmQjEr-3HmwXVitAiD_asXPEnV-v0q7mGrYhMzl5H1L7W5reHStJ_8RAMuR8Wu59RgqEBKQokYTVXwHjlgLsZzwq8R7Jk" alt="VoltFit Brand Anthem &amp; Reels Production" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="c8be6adc030d97b8===../../images/service_video_editing.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-luxury-gold">VIDEO EDITING</span>
+                <h3 class="font-headline text-title-lg text-on-surface">VoltFit Brand Film &amp; Viral Reels Series</h3>
+                <button type="button" data-project-title="VoltFit Brand Film &amp; Viral Reels Series" data-project-cat="Video Editing" data-project-desc="High-energy 4K commercial edit, motion graphics package, and 15 vertical Reels generating 2.1M views." class="view-project-btn self-start inline-flex items-center gap-gutter-xs font-body text-label-lg text-neon-cyan hover:text-luxury-gold mt-gutter-xs">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Project 6 -->
+            <article data-category="advertising" class="portfolio-item group relative overflow-hidden rounded-xl bg-surface border border-outline hover:border-electric-blue transition-colors duration-surface-enter">
+              <div class="overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBaiVNT_GkTVverlATL0o3RFStc8HtudKQdHcHhNEyAxWDIxIO0_q1WEmTK2pjfFWBJxgI_QmEka9MOl0wUzZyL8qY_nMcGjzS_lB1oIjQLvTXACpjSmGUcTMrakggplv1VcKoBEfJIdL_n5gPE1jhWUQ_O62BpOdN009765_nazh0U7IA_dfJgIwxfpmoKgHPCfLaau-O2Nwpfr2-jTWi7a7rRbOqSHTyu5PErRZd7RgVTGtbHwljrmGc" alt="Kaya Organics Google &amp; Meta Ads Scaling" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="0c7fd24bc7d89408===../../images/service_seo_ads.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-neon-cyan">ADVERTISING CAMPAIGNS</span>
+                <h3 class="font-headline text-title-lg text-on-surface">Kaya Organics 4.8x ROAS Ad Funnel</h3>
+                <button type="button" data-project-title="Kaya Organics 4.8x ROAS Ad Funnel" data-project-cat="Advertising Campaigns" data-project-desc="Full-funnel Google Search and Meta Advantage+ campaign scaling monthly revenue by 310%." class="view-project-btn self-start inline-flex items-center gap-gutter-xs font-body text-label-lg text-neon-cyan hover:text-luxury-gold mt-gutter-xs">
+                  <span>View Project</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING & PACKAGES -->
+      <section id="pricing" class="py-section lg:py-section-lg bg-surface border-b border-outline reveal-on-scroll">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-luxury-gold tracking-widest" data-design-text-token="label-sm">TRANSPARENT INVESTMENT</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              CHOOSE THE RIGHT <span class="text-electric-blue">GROWTH PLAN</span>
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              All packages below are starting prices and can be customized around your brand&#39;s exact goals.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- BASIC - STARTER -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-xl bg-surface-container border border-outline">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-neon-cyan">BASIC – STARTER</span>
+                  <div class="font-headline text-headline-lg text-on-surface tabular-nums">₹9,999</div>
+                  <span class="font-body text-body-md text-on-surface-variant">Starting price · Customizable</span>
+                </header>
+                <ul class="pt-gutter-md border-t border-outline flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-neon-cyan text-title-md" aria-hidden="true">check_circle</span> 5-Page Business Website</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-neon-cyan text-title-md" aria-hidden="true">check_circle</span> Responsive Design</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-neon-cyan text-title-md" aria-hidden="true">check_circle</span> Contact Form</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-neon-cyan text-title-md" aria-hidden="true">check_circle</span> Basic SEO Setup</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-neon-cyan text-title-md" aria-hidden="true">check_circle</span> 1 Month Support</li>
+                </ul>
+              </div>
+              <footer>
+                <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-surface text-on-surface border border-outline-blue hover:border-neon-cyan transition-colors duration-state-change">
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">GET STARTED</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- STANDARD - BUSINESS (POPULAR CHOICE) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-xl bg-surface-container-high border-2 border-luxury-gold relative">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm text-luxury-gold">STANDARD – BUSINESS</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm">POPULAR CHOICE</span>
+                  </div>
+                  <div class="font-headline text-headline-lg text-luxury-gold tabular-nums">₹19,999</div>
+                  <span class="font-body text-body-md text-on-surface-variant">Starting price · Customizable</span>
+                </header>
+                <ul class="pt-gutter-md border-t border-outline-gold flex flex-col gap-gutter-sm font-body text-body-md text-on-surface">
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-luxury-gold text-title-md" aria-hidden="true">check_circle</span> 10-Page Website</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-luxury-gold text-title-md" aria-hidden="true">check_circle</span> Premium Responsive Design</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-luxury-gold text-title-md" aria-hidden="true">check_circle</span> SEO Friendly Structure</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-luxury-gold text-title-md" aria-hidden="true">check_circle</span> Contact Form</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-luxury-gold text-title-md" aria-hidden="true">check_circle</span> Google Maps Integration</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-luxury-gold text-title-md" aria-hidden="true">check_circle</span> 3 Months Support</li>
+                </ul>
+              </div>
+              <footer>
+                <a href="#contact" data-component-id="button-accent" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-accent text-on-accent border border-luxury-gold hover:opacity-90 transition-opacity duration-state-change">
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">CHOOSE STANDARD</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- PREMIUM - ENTERPRISE -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-xl bg-surface-container border border-outline-blue">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-electric-blue">PREMIUM – ENTERPRISE</span>
+                  <div class="font-headline text-headline-lg text-on-surface tabular-nums">₹29,999</div>
+                  <span class="font-body text-body-md text-on-surface-variant">Starting price · Customizable</span>
+                </header>
+                <ul class="pt-gutter-md border-t border-outline flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-electric-blue text-title-md" aria-hidden="true">check_circle</span> Custom Website Design</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-electric-blue text-title-md" aria-hidden="true">check_circle</span> Unlimited Pages</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-electric-blue text-title-md" aria-hidden="true">check_circle</span> Premium UI/UX</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-electric-blue text-title-md" aria-hidden="true">check_circle</span> Advanced SEO Setup</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-electric-blue text-title-md" aria-hidden="true">check_circle</span> Google Analytics Integration</li>
+                  <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-electric-blue text-title-md" aria-hidden="true">check_circle</span> 6 Months Support</li>
+                </ul>
+              </div>
+              <footer>
+                <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-primary text-on-primary border border-electric-blue hover:bg-electric-blue transition-colors duration-state-change">
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">CONTACT US</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLIENT TESTIMONIALS -->
+      <section class="py-section lg:py-section-lg bg-surface-container border-b border-outline reveal-on-scroll">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-neon-cyan tracking-widest" data-design-text-token="label-sm">CLIENT STORIES</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                WHAT OUR <span class="text-luxury-gold">CLIENTS SAY</span>
+              </h2>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="testimonial-prev" type="button" aria-label="Previous testimonial" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center p-gutter-sm rounded-full bg-surface text-on-surface border border-outline-blue hover:border-neon-cyan">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+              </button>
+              <button id="testimonial-next" type="button" aria-label="Next testimonial" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center p-gutter-sm rounded-full bg-surface text-on-surface border border-outline-blue hover:border-neon-cyan">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="testimonial-card h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-xl bg-surface border border-outline-gold transition-colors duration-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-xs text-luxury-gold" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  &#34;Visual Hubz completely transformed our digital presence. Our new website and Meta ad campaigns tripled our qualified B2B leads within 90 days.&#34;
+                </p>
+              </div>
+              <div class="flex items-center gap-gutter-md pt-gutter-md border-t border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQK0e9Xh-kg9cNZNPJUQMVrvVu52_EJGJes78ycKm8kpWt4-5YG_9hzDX6igAqyd2Rh-7kAeGDgWHFduMZhkfqGrMnuykrcyCDs2cuzXK4V7uKFmwBf7MrQOJKKvYY7VbXdqfGCK7Ixb6iGNVksxAUb7JMAha6_Qm0j3b2pbC-CtLrrjJQrIRK1tLYv0wBwvKI_RQnodGQfYwLIjojP5jcOdLewBdjIUnhltefiVC4NdiRcCSM_dothhE" alt="Rohan Kapoor portrait" class="w-12 h-12 rounded-full object-cover border border-outline-blue" data-stitch-original-src="4e14be7c3de429a9===../../images/client_avatar_1.jpg">
+                <div>
+                  <div class="font-headline text-title-md text-on-surface">Rohan Kapoor</div>
+                  <div class="font-body text-label-sm text-neon-cyan">Founder, NexaPay Systems</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-xl bg-surface border border-outline transition-colors duration-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-xs text-luxury-gold" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  &#34;Their branding, packaging, and product photography gave our skincare line an unmistakable luxury feel. Every launch reel hits massive engagement.&#34;
+                </p>
+              </div>
+              <div class="flex items-center gap-gutter-md pt-gutter-md border-t border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnsj7iCzV_tb2igpuV04BpsjcczOQSnx_SitCoFT9p0LnPasBYrAro8g4nVmolpTW1DeWcp24Pna8jr90_gLidS_hHAa43XibVm-Br5BJPU2D2THjXwelxXd9XjA8oF1ZK7IFebpHK43qzdhE1fLm9EyJdPYSJmHlDAC0pD4TR86z9UfYgHdLQ2oCsi-eWEABQODXDjI-CfPk1dI18k8_sswCR5HpkRBjw73V36GK0Hs-fOCwZU-cMGQ" alt="Ananya Sharma portrait" class="w-12 h-12 rounded-full object-cover border border-outline-gold" data-stitch-original-src="c2cb1cdfe7217c12===../../images/client_avatar_2.jpg">
+                <div>
+                  <div class="font-headline text-title-md text-on-surface">Ananya Sharma</div>
+                  <div class="font-body text-label-sm text-luxury-gold">Director, Aurelia Botanics</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-xl bg-surface border border-outline transition-colors duration-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-xs text-luxury-gold" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  &#34;From technical SEO to Google Search Ads, the Visual Hubz team is responsive, data-driven, and always delivers ahead of schedule.&#34;
+                </p>
+              </div>
+              <div class="flex items-center gap-gutter-md pt-gutter-md border-t border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2uZug69zCTVanRXK8_U3L8e4RO55oLvorgZBu9ivp89J692hrcq60HKDlV7nuGlYmkVVx3qdppD-ppXfEXTgr0gxUAMzsjWNIAGstR_FifBpgP3JxxP9k0TisSItxcjc1n6wUn1hgV_bQjFhrS9ZuGof3jpEIPQgXIR-55kF0rhOzZiuphb68DC8ZvLz5acAtdwtQKNinDNRZszTWSJi2cMjvkZnAl-McJ6FcpV-DrkuQnLDeMM7umnE" alt="Vikram Malhotra portrait" class="w-12 h-12 rounded-full object-cover border border-outline-blue" data-stitch-original-src="fc19a65185bee595===../../images/client_avatar_3.jpg">
+                <div>
+                  <div class="font-headline text-title-md text-on-surface">Vikram Malhotra</div>
+                  <div class="font-body text-label-sm text-neon-cyan">CEO, ChronoVibe Retail</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION -->
+      <section class="py-section lg:py-section-lg bg-surface border-b border-outline reveal-on-scroll">
+        <div class="max-w-4xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="text-center flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-luxury-gold tracking-widest" data-design-text-token="label-sm">ANSWERS &amp; CLARITY</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              FREQUENTLY ASKED <span class="text-electric-blue">QUESTIONS</span>
+            </h2>
+          </div>
+
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-md">
+            <details open class="group rounded-lg bg-surface-container border border-outline open:border-outline-blue transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">What services does Visual Hubz offer?</span>
+                <span class="material-symbols-outlined text-luxury-gold transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Visual Hubz provides graphic design &amp; branding, video editing &amp; Reels production, studio product photoshoots, social media marketing, custom website design &amp; development, SEO, Google &amp; Meta advertising, and content &amp; email marketing.
+                </p>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline open:border-outline-blue transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">How can digital marketing help my business?</span>
+                <span class="material-symbols-outlined text-luxury-gold transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Strategic digital marketing increases brand visibility, attracts high-intent customers through search and social channels, builds trust with cohesive visuals, and delivers measurable return on ad spend.
+                </p>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline open:border-outline-blue transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">How long does website development take?</span>
+                <span class="material-symbols-outlined text-luxury-gold transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  A starter 5-page business website typically launches in 2 to 3 weeks, while custom enterprise web platforms and e-commerce stores take 4 to 8 weeks depending on integrations and content readiness.
+                </p>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline open:border-outline-blue transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Do you provide customized marketing packages?</span>
+                <span class="material-symbols-outlined text-luxury-gold transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Yes. Every business has unique goals, so we tailor monthly retainers and project bundles combining creative production, ads management, and SEO to match your budget and growth targets.
+                </p>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline open:border-outline-blue transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Can you manage our social media accounts?</span>
+                <span class="material-symbols-outlined text-luxury-gold transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Yes, we handle end-to-end social media management—from content calendars, Reels editing, and graphic design to community engagement, hashtag strategy, and monthly analytics reporting.
+                </p>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline open:border-outline-blue transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Do you provide ongoing support?</span>
+                <span class="material-symbols-outlined text-luxury-gold transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Every website package includes 1 to 6 months of post-launch support, and our ongoing maintenance and marketing retainers ensure your digital channels stay fast, secure, and continuously optimized.
+                </p>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline open:border-outline-blue transition-colors duration-state-change">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">How do I start working with Visual Hubz?</span>
+                <span class="material-symbols-outlined text-luxury-gold transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg">
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Simply fill out the consultation form below or message us on WhatsApp. We will schedule a free discovery call to understand your brand and prepare a tailored action plan.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="py-section lg:py-section-lg bg-surface-container reveal-on-scroll">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left Info & Visual -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-neon-cyan tracking-widest" data-design-text-token="label-sm">START A CONVERSATION</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                LET&#39;S BUILD SOMETHING <span class="text-luxury-gold">AMAZING TOGETHER.</span>
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Have a project in mind? Let&#39;s discuss your goals and create a digital strategy that takes your business to the next level.
+              </p>
+            </div>
+
+            <div class="rounded-xl overflow-hidden border border-outline-blue">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9AsoHdqs0amlP9eC-7_SzMUI9Wf9BYY1hDUB70kOrjRpufvv_F1F0WmqgMzIx17aOcj5wrMYU6Ez3P1F9hO6MKZi1FO7TvbG5EkfFquGPGIAynNia0i0CHLLFQv2ddhlAD6ZSzTQIQIR2neXM1WaRXqGBU407CNJN-KDx5iBJqrnjc1qbpEWYqefxGHOsyZNa4A2ubTZnb390ueZ7VLtPZmLA1NoZQI0SVEhgKfn2cWde9GoDBQ0H642tEA" alt="Visual Hubz consultation lounge" class="w-full h-52 object-cover" data-stitch-original-src="c599331ac5d24804===../../images/contact_workspace.jpg">
+            </div>
+
+            <div class="flex flex-col gap-gutter-md p-gutter-lg rounded-xl bg-surface border border-outline">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-neon-cyan text-title-lg" aria-hidden="true">mail</span>
+                <div>
+                  <div class="font-label text-label-sm text-on-surface-variant">EMAIL</div>
+                  <div class="font-body text-body-md text-on-surface">hello@visualhubz.com</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-luxury-gold text-title-lg" aria-hidden="true">call</span>
+                <div>
+                  <div class="font-label text-label-sm text-on-surface-variant">PHONE</div>
+                  <div class="font-body text-body-md text-on-surface tabular-nums">+91 98765 43210</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-electric-blue text-title-lg" aria-hidden="true">location_on</span>
+                <div>
+                  <div class="font-label text-label-sm text-on-surface-variant">LOCATION</div>
+                  <div class="font-body text-body-md text-on-surface">Mumbai &amp; Bengaluru, India</div>
+                </div>
+              </div>
+
+              <!-- Social Links -->
+              <div class="pt-gutter-sm border-t border-outline flex flex-wrap items-center gap-gutter-sm">
+                <a href="#contact" aria-label="Instagram" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline hover:border-neon-cyan font-label text-label-sm text-on-surface-variant hover:text-neon-cyan">Instagram</a>
+                <a href="#contact" aria-label="Facebook" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline hover:border-neon-cyan font-label text-label-sm text-on-surface-variant hover:text-neon-cyan">Facebook</a>
+                <a href="#contact" aria-label="LinkedIn" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline hover:border-neon-cyan font-label text-label-sm text-on-surface-variant hover:text-neon-cyan">LinkedIn</a>
+                <a href="#contact" aria-label="YouTube" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline hover:border-luxury-gold font-label text-label-sm text-on-surface-variant hover:text-luxury-gold">YouTube</a>
+                <a href="#contact" aria-label="WhatsApp" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline hover:border-luxury-gold font-label text-label-sm text-on-surface-variant hover:text-luxury-gold">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Consultation Form -->
+          <div class="lg:col-span-7 p-gutter-xl rounded-xl bg-surface border border-outline-blue">
+            <form id="consultation-form" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Full Name</span>
+                <input type="text" required placeholder="Aarav Mehta" class="w-full px-gutter-md py-gutter-md rounded bg-surface-container-high text-on-surface placeholder-on-surface-variant border border-outline focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan focus:outline-none font-body text-body-md">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Email Address</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-gutter-md text-neon-cyan text-title-lg" aria-hidden="true">mail</span>
+                  <input type="email" required placeholder="you@company.com" inputmode="email" class="w-full pl-12 pr-gutter-md py-gutter-md rounded bg-surface-container-high text-on-surface placeholder-on-surface-variant border border-outline focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan focus:outline-none font-body text-body-md">
+                </div>
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Phone Number</span>
+                <input type="tel" required placeholder="+91 98765 43210" inputmode="tel" class="w-full px-gutter-md py-gutter-md rounded bg-surface-container-high text-on-surface placeholder-on-surface-variant border border-outline focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan focus:outline-none font-body text-body-md">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Company Name</span>
+                <input type="text" placeholder="Your Brand / Company" class="w-full px-gutter-md py-gutter-md rounded bg-surface-container-high text-on-surface placeholder-on-surface-variant border border-outline focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan focus:outline-none font-body text-body-md">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Select Your Service</span>
+                <select class="w-full px-gutter-md py-gutter-md rounded bg-surface-container-high text-on-surface border border-outline focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan focus:outline-none font-body text-body-md">
+                  <option value="Graphic Design">01. Graphic Design &amp; Branding</option>
+                  <option value="Video Editing">02. Video Editing &amp; Reels Creation</option>
+                  <option value="Product Photoshoots">03. Product Photoshoots</option>
+                  <option value="Social Media Marketing">04. Social Media Marketing</option>
+                  <option value="Website Design">05. Website Design &amp; Development</option>
+                  <option value="SEO">06. SEO – Search Engine Optimization</option>
+                  <option value="Google &amp; Meta Ads">07. Google &amp; Meta Ads</option>
+                  <option value="Content &amp; Email">08. Content &amp; Email Marketing</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Project Budget</span>
+                <select class="w-full px-gutter-md py-gutter-md rounded bg-surface-container-high text-on-surface border border-outline focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan focus:outline-none font-body text-body-md">
+                  <option value="9999">₹9,999 – ₹19,999 (Starter)</option>
+                  <option value="19999">₹19,999 – ₹29,999 (Business)</option>
+                  <option value="29999">₹29,999+ (Enterprise / Retainer)</option>
+                </select>
+              </label>
+
+              <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Message</span>
+                <textarea rows="4" required placeholder="Tell us about your brand, goals, and timeline..." class="w-full px-gutter-md py-gutter-md rounded bg-surface-container-high text-on-surface placeholder-on-surface-variant border border-outline focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan focus:outline-none font-body text-body-md"></textarea>
+              </label>
+
+              <div class="sm:col-span-2 pt-gutter-sm">
+                <button type="submit" data-component-id="button-accent" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-xl py-gutter-md rounded bg-accent text-on-accent border border-luxury-gold hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold">
+                  <span class="material-symbols-outlined text-title-md sm:text-title-lg shrink-0" aria-hidden="true">rocket_launch</span>
+                  <span class="font-body text-label-sm sm:text-label-lg" data-design-text-token="label-lg">LET&#39;S TALK ABOUT YOUR PROJECT</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="form-success-msg" hidden class="mt-gutter-md p-gutter-md rounded-lg bg-surface-container border border-success text-on-surface flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">check_circle</span>
+              <span class="font-body text-body-md">Thank you! Your inquiry has been received. Our strategy team will reach out within 24 hours.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface border-t border-outline pt-section pb-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+          <!-- Brand Column -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-14 h-14 rounded-lg overflow-hidden border border-outline-gold shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrApsKPP06BEE3NgbcxRRgWzVvs1X8wRN-BQdrQnxEf12iCaamf1LaU7gPfMLeMnc8XJosNHGTWnUM-NTXEIdZjODqyJbmV11rg9NrByiBRmQZf4YkPVtxKeBWj_qmXbByp-jKmVnnGDIR8K_hCIt6OpDyQOKlRDcnqGcrDCyCGA9bT4OvDxVZZLDsGwR1oCfXNwryX4tKPY2WbENFcVDnZtTQRzarWm3cA0khhBfSQDEU89J7VhL50Gti02" alt="Visual Hubz Logo" class="w-full h-full object-cover" data-stitch-original-src="e4f1be162d2b36c0===../../uploads/4f9b6ff2-c003-4b7d-bad9-34ee47bee9c3-a56270.jpg">
+              </div>
+              <div>
+                <div class="font-headline text-title-lg text-on-surface">VISUAL <span class="text-luxury-gold">HUBZ</span></div>
+                <div class="font-label text-label-sm text-neon-cyan">DIGITAL MARKETING AGENCY</div>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant">
+              &#34;Capturing ideas. Creating experiences. Inspiring growth.&#34;
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-title-md text-on-surface">Quick Links</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+              <li><a href="#home" class="hover:text-neon-cyan">Home</a></li>
+              <li><a href="#about" class="hover:text-neon-cyan">About Us</a></li>
+              <li><a href="#services" class="hover:text-neon-cyan">Services</a></li>
+              <li><a href="#portfolio" class="hover:text-neon-cyan">Portfolio</a></li>
+              <li><a href="#pricing" class="hover:text-neon-cyan">Pricing</a></li>
+              <li><a href="#contact" class="hover:text-neon-cyan">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Services Links -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-title-md text-on-surface">Services</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+              <li><a href="#services" class="hover:text-luxury-gold">Graphic Design</a></li>
+              <li><a href="#services" class="hover:text-luxury-gold">Video Editing</a></li>
+              <li><a href="#services" class="hover:text-luxury-gold">Product Photography</a></li>
+              <li><a href="#services" class="hover:text-luxury-gold">Social Media Marketing</a></li>
+              <li><a href="#services" class="hover:text-luxury-gold">Website Development</a></li>
+              <li><a href="#services" class="hover:text-luxury-gold">SEO &amp; Digital Advertising</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact & Social -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-title-md text-on-surface">Connect</h3>
+            <p class="font-body text-body-md text-on-surface-variant">hello@visualhubz.com</p>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums">+91 98765 43210</p>
+            <p class="font-body text-body-md text-on-surface-variant">Mumbai &amp; Bengaluru, India</p>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-outline flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p class="font-body text-body-md text-on-surface-variant">© 2026 Visual Hubz. All Rights Reserved.</p>
+          <p class="font-label text-label-sm text-luxury-gold tracking-widest">CAPTURE. CREATE. INSPIRE.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#home" id="back-to-top" aria-label="Back to top" class="fixed bottom-gutter-lg right-gutter-lg z-40 inline-flex items-center justify-center p-gutter-md rounded-full bg-surface-container-high text-luxury-gold border border-outline-gold hover:border-luxury-gold transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+    </a>
+
+    <!-- Portfolio Detail Modal -->
+    <div id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-surface/80 backdrop-blur-md">
+      <div class="max-w-lg w-full p-gutter-xl rounded-xl bg-surface-container border border-outline-gold flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span id="modal-category" class="font-label text-label-sm text-neon-cyan">CATEGORY</span>
+          <button id="modal-close" type="button" aria-label="Close modal" class="p-gutter-xs rounded-full bg-surface text-on-surface border border-outline hover:border-neon-cyan">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <h3 id="modal-title" class="font-headline text-headline-md text-on-surface">Project Title</h3>
+        <p id="modal-desc" class="font-body text-body-md text-on-surface-variant">Project description</p>
+        <a href="#contact" id="modal-cta" class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-accent text-on-accent font-body text-label-lg">
+          START A SIMILAR PROJECT
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          const isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Portfolio category filters
+      const filterBtns = document.querySelectorAll('.portfolio-filter-btn');
+      const portfolioItems = document.querySelectorAll('.portfolio-item');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary', 'border-electric-blue');
+            b.classList.add('bg-surface', 'text-on-surface-variant', 'border-outline');
+          });
+          btn.classList.remove('bg-surface', 'text-on-surface-variant', 'border-outline');
+          btn.classList.add('bg-primary', 'text-on-primary', 'border-electric-blue');
+
+          portfolioItems.forEach(function (item) {
+            const cat = item.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              item.removeAttribute('hidden');
+            } else {
+              item.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Portfolio modal
+      const modal = document.getElementById('project-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalCat = document.getElementById('modal-category');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalClose = document.getElementById('modal-close');
+      const modalCta = document.getElementById('modal-cta');
+
+      document.querySelectorAll('.view-project-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!modal) return;
+          modalTitle.textContent = btn.getAttribute('data-project-title') || '';
+          modalCat.textContent = (btn.getAttribute('data-project-cat') || '').toUpperCase();
+          modalDesc.textContent = btn.getAttribute('data-project-desc') || '';
+          modal.removeAttribute('hidden');
+        });
+      });
+      if (modalClose && modal) {
+        modalClose.addEventListener('click', function () {
+          modal.setAttribute('hidden', '');
+        });
+      }
+      if (modalCta && modal) {
+        modalCta.addEventListener('click', function () {
+          modal.setAttribute('hidden', '');
+        });
+      }
+
+      // Testimonial highlight rotation
+      const tCards = document.querySelectorAll('.testimonial-card');
+      let tIndex = 0;
+      function highlightTestimonial(idx) {
+        tCards.forEach(function (card, i) {
+          if (i === idx) {
+            card.classList.remove('border-outline');
+            card.classList.add('border-outline-gold');
+          } else {
+            card.classList.remove('border-outline-gold');
+            card.classList.add('border-outline');
+          }
+        });
+      }
+      const prevBtn = document.getElementById('testimonial-prev');
+      const nextBtn = document.getElementById('testimonial-next');
+      if (prevBtn && nextBtn && tCards.length > 0) {
+        prevBtn.addEventListener('click', function () {
+          tIndex = (tIndex - 1 + tCards.length) % tCards.length;
+          highlightTestimonial(tIndex);
+        });
+        nextBtn.addEventListener('click', function () {
+          tIndex = (tIndex + 1) % tCards.length;
+          highlightTestimonial(tIndex);
+        });
+      }
+
+      // Consultation form submission feedback
+      const form = document.getElementById('consultation-form');
+      const successMsg = document.getElementById('form-success-msg');
+      if (form && successMsg) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          successMsg.removeAttribute('hidden');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

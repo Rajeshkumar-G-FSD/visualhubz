@@ -1,0 +1,6 @@
+{
+  "name": "Visual Hubz",
+  "description": "Full-service digital marketing agency creating digital experiences, branding, video production, web development, and performance campaigns.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
