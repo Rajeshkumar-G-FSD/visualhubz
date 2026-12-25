@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   Instagram,
+  LockKeyhole,
   Mail,
   MapPin,
   Menu,
@@ -33,10 +34,16 @@ function TopBar() {
             <Mail className="w-4 h-4 text-luxury-gold" aria-hidden="true" />
             {CONTACT_INFO.email}
           </a>
-          <span className="hidden lg:flex items-center gap-gutter-sm">
+          <a
+            href={CONTACT_INFO.mapUrl}
+            target="_blank"
+            rel="noreferrer"
+            title="Open in Google Maps"
+            className="hidden lg:flex items-center gap-gutter-sm hover:text-luxury-gold transition-colors duration-state-change"
+          >
             <MapPin className="w-4 h-4 text-luxury-gold" aria-hidden="true" />
             {CONTACT_INFO.location}
-          </span>
+          </a>
         </div>
         <div className="flex items-center gap-gutter-sm pl-gutter-xl pr-gutter-lg bg-luxury-gold [clip-path:polygon(24px_0,100%_0,100%_100%,0_100%)]">
           <span className="font-body text-label-sm text-on-accent font-semibold">
@@ -62,9 +69,10 @@ function TopBar() {
 
 interface SiteHeaderProps {
   activeSection: string;
+  onAdminClick?: () => void;
 }
 
-export function SiteHeader({ activeSection }: SiteHeaderProps) {
+export function SiteHeader({ activeSection, onAdminClick }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -119,6 +127,16 @@ export function SiteHeader({ activeSection }: SiteHeaderProps) {
               </a>
             );
           })}
+          {onAdminClick && (
+            <button
+              type="button"
+              onClick={onAdminClick}
+              className="inline-flex items-center gap-1.5 font-body text-label-lg text-on-surface-variant hover:text-luxury-gold transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan rounded px-1 py-0.5"
+            >
+              <LockKeyhole className="w-4 h-4" aria-hidden="true" />
+              Admin
+            </button>
+          )}
         </nav>
 
         <div className="flex items-center gap-gutter-sm shrink-0">
@@ -165,6 +183,19 @@ export function SiteHeader({ activeSection }: SiteHeaderProps) {
                 {link.label}
               </a>
             ))}
+            {onAdminClick && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onAdminClick();
+                }}
+                className="inline-flex items-center gap-gutter-sm text-left font-body text-title-md text-on-surface hover:text-neon-cyan py-1"
+              >
+                <LockKeyhole className="w-5 h-5 text-luxury-gold" aria-hidden="true" />
+                Admin Panel
+              </button>
+            )}
             <a
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}

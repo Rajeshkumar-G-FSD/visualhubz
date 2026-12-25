@@ -106,12 +106,13 @@ export const ABOUT_IMAGES = [
 ];
 
 export const CONTACT_INFO = {
-  phone: '+91 98765 43210',
-  phoneHref: 'tel:+919876543210',
+  phone: '+91 95789 02586',
+  phoneHref: 'tel:+919578902586',
   // WhatsApp number in international format without '+' (used for wa.me links).
-  whatsappNumber: '919876543210',
-  email: 'hello@visualhubz.com',
-  location: 'Mumbai & Bengaluru, India',
+  whatsappNumber: '919578902586',
+  email: 'vishualhubz@gmail.com',
+  location: 'Pallipalayam - Erode',
+  mapUrl: 'https://maps.app.goo.gl/UFrcsGWosvKk3KvY8',
   instagram: 'https://www.instagram.com/visual_hubz/',
   instagramHandle: '@visual_hubz',
 };
@@ -649,3 +650,70 @@ export const FAQS: FaqItem[] = [
       'Simply fill out the consultation form below or message us on WhatsApp. We will schedule a free discovery call to understand your brand and prepare a tailored action plan.',
   },
 ];
+
+/* ---------- Service catalogue (chat assistant, gallery, admin) ---------- */
+
+/** Every service, grouped. Used by the chat assistant, gallery and admin. */
+export const SERVICE_CATALOG = {
+  'Our Services': [
+    'YouTube Video Shoot & Editing',
+    'Video Editing & Reels',
+    'Wedding Photography (Pre & Post)',
+    'All Ceremony Photography',
+    'Product Photoshoots',
+    'Photo Frames & Albums',
+  ],
+  'Digital Marketing': [
+    'Social Media Marketing',
+    'Search Engine Optimization (SEO)',
+    'Google & Meta Ads',
+    'Website Design & Development',
+    'Graphic Design & Branding',
+    'Content & Email Marketing',
+  ],
+} as const;
+
+export type ServiceGroup = keyof typeof SERVICE_CATALOG;
+export type CatalogService = (typeof SERVICE_CATALOG)[ServiceGroup][number];
+
+export const SERVICE_GROUPS = Object.keys(SERVICE_CATALOG) as ServiceGroup[];
+
+export const ALL_CATALOG_SERVICES: { group: ServiceGroup; name: CatalogService }[] =
+  SERVICE_GROUPS.flatMap((group) =>
+    SERVICE_CATALOG[group].map((name) => ({ group, name })),
+  );
+
+export function groupOfService(name: string): ServiceGroup | '' {
+  return ALL_CATALOG_SERVICES.find((s) => s.name === name)?.group ?? '';
+}
+
+/** Options in the contact form's "Select Your Service" dropdown. */
+export const CONTACT_FORM_SERVICES: { value: string; label: string; group: ServiceGroup }[] = [
+  { value: 'Graphic Design', label: 'Graphic Design & Branding', group: 'Digital Marketing' },
+  { value: 'Video Editing', label: 'Video Editing & Reels Creation', group: 'Our Services' },
+  { value: 'Product Photoshoots', label: 'Product Photoshoots', group: 'Our Services' },
+  { value: 'Social Media Marketing', label: 'Social Media Marketing', group: 'Digital Marketing' },
+  { value: 'Website Design', label: 'Website Design & Development', group: 'Digital Marketing' },
+  { value: 'SEO', label: 'SEO – Search Engine Optimization', group: 'Digital Marketing' },
+  { value: 'Google & Meta Ads', label: 'Google & Meta Ads', group: 'Digital Marketing' },
+  { value: 'Content & Email', label: 'Content & Email Marketing', group: 'Digital Marketing' },
+  { value: 'YouTube Video', label: 'YouTube Video Shoot & Editing', group: 'Our Services' },
+  { value: 'Wedding Photography', label: 'Wedding & Ceremony Photography', group: 'Our Services' },
+  { value: 'Photo Frames', label: 'Photo Frames & Albums', group: 'Our Services' },
+];
+
+/** Contact-form value to preselect for a gallery category ("Start a similar project"). */
+export const FORM_VALUE_FOR_SERVICE: Record<CatalogService, string> = {
+  'YouTube Video Shoot & Editing': 'YouTube Video',
+  'Video Editing & Reels': 'Video Editing',
+  'Wedding Photography (Pre & Post)': 'Wedding Photography',
+  'All Ceremony Photography': 'Wedding Photography',
+  'Product Photoshoots': 'Product Photoshoots',
+  'Photo Frames & Albums': 'Photo Frames',
+  'Social Media Marketing': 'Social Media Marketing',
+  'Search Engine Optimization (SEO)': 'SEO',
+  'Google & Meta Ads': 'Google & Meta Ads',
+  'Website Design & Development': 'Website Design',
+  'Graphic Design & Branding': 'Graphic Design',
+  'Content & Email Marketing': 'Content & Email',
+};

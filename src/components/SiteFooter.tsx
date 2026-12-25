@@ -1,4 +1,4 @@
-import { ArrowUp, Instagram } from 'lucide-react';
+import { ArrowUp, Instagram, LockKeyhole } from 'lucide-react';
 import { CONTACT_INFO, NAV_LINKS } from '../data/agencyData';
 import { BrandMark } from './DesignBits';
 
@@ -11,7 +11,13 @@ const SERVICE_FOOTER_LINKS = [
   'SEO & Digital Advertising',
 ];
 
-export function SiteFooter({ showBackToTop }: { showBackToTop: boolean }) {
+export function SiteFooter({
+  showBackToTop,
+  onAdminClick,
+}: {
+  showBackToTop: boolean;
+  onAdminClick: () => void;
+}) {
   return (
     <>
       <footer className="bg-surface border-t border-outline pt-section pb-gutter-xl">
@@ -76,13 +82,19 @@ export function SiteFooter({ showBackToTop }: { showBackToTop: boolean }) {
                 Connect
               </h3>
               <p className="font-body text-body-md text-on-surface-variant">
-                hello@visualhubz.com
+                <a href={`mailto:${CONTACT_INFO.email}`} className="hover:text-luxury-gold transition-colors duration-state-change">
+                  {CONTACT_INFO.email}
+                </a>
               </p>
               <p className="font-body text-body-md text-on-surface-variant tabular-nums">
-                +91 98765 43210
+                <a href={CONTACT_INFO.phoneHref} className="hover:text-luxury-gold transition-colors duration-state-change">
+                  {CONTACT_INFO.phone}
+                </a>
               </p>
               <p className="font-body text-body-md text-on-surface-variant">
-                Mumbai &amp; Bengaluru, India
+                <a href={CONTACT_INFO.mapUrl} target="_blank" rel="noreferrer" title="Open in Google Maps" className="hover:text-luxury-gold transition-colors duration-state-change">
+                  {CONTACT_INFO.location}
+                </a>
               </p>
               <a
                 href={CONTACT_INFO.instagram}
@@ -100,9 +112,20 @@ export function SiteFooter({ showBackToTop }: { showBackToTop: boolean }) {
             <p className="font-body text-body-md text-on-surface-variant">
               © 2026 Visual Hubz. All Rights Reserved.
             </p>
-            <p className="font-label text-label-sm text-luxury-gold tracking-widest">
-              CAPTURE. CREATE. INSPIRE.
-            </p>
+            <div className="flex items-center gap-gutter-md">
+              <p className="font-label text-label-sm text-luxury-gold tracking-widest">
+                CAPTURE. CREATE. INSPIRE.
+              </p>
+              <button
+                type="button"
+                onClick={onAdminClick}
+                aria-label="Admin login"
+                title="Admin login"
+                className="w-9 h-9 grid place-items-center rounded-full border border-outline text-on-surface-variant hover:text-luxury-gold hover:border-outline-gold transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold"
+              >
+                <LockKeyhole className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </footer>

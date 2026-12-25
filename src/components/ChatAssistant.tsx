@@ -8,30 +8,13 @@ import {
   Send,
   X,
 } from 'lucide-react';
-import { CONTACT_INFO } from '../data/agencyData';
+import { CONTACT_INFO, SERVICE_CATALOG } from '../data/agencyData';
 import { saveBooking, type BookingInput } from '../lib/firebase';
 
 /* ---------- Options ---------- */
 
-// Shown all at once when the chat opens, in this order.
-const CATEGORIES = {
-  'Our Services': [
-    'YouTube Video Shoot & Editing',
-    'Video Editing & Reels',
-    'Wedding Photography (Pre & Post)',
-    'All Ceremony Photography',
-    'Product Photoshoots',
-    'Photo Frames & Albums',
-  ],
-  'Digital Marketing': [
-    'Social Media Marketing',
-    'Search Engine Optimization (SEO)',
-    'Google & Meta Ads',
-    'Website Design & Development',
-    'Graphic Design & Branding',
-    'Content & Email Marketing',
-  ],
-} as const;
+// Shown all at once when the chat opens, in this order (shared catalogue).
+const CATEGORIES = SERVICE_CATALOG;
 
 type Category = keyof typeof CATEGORIES;
 

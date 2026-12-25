@@ -1,13 +1,60 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
 import {
+  ALL_CATALOG_SERVICES,
+  FORM_VALUE_FOR_SERVICE,
   PORTFOLIO_FILTERS,
   PORTFOLIO_PROJECTS,
-  type PortfolioFilterId,
-  type PortfolioProject,
+  groupOfService,
+  type CatalogService,
 } from '../data/agencyData';
-import { ResilientImage } from './ResilientImage';
+import { subscribePublicGallery, type GalleryItem } from '../lib/firebase';
+import { fallbackImageUrl } from '../lib/drive';
+import { SmartImage } from './SmartImage';
 import { AnimatedHeading, TypedLabel } from './AnimatedText';
+
+/** One card in the grid: either a sample project or an admin gallery item. */
+interface ShowcaseItem {
+  id: string;
+  filterId: string;
+  categoryLabel: string;
+  title: string;
+  image: string;
+  fallbackImage?: string;
+  imageAlt: string;
+  description: string;
+  accent: 'gold' | 'cyan';
+  impactMetric?: string;
+  deliverables?: string[];
+  formServiceValue: string;
+}
+
+const SAMPLE_ITEMS: ShowcaseItem[] = PORTFOLIO_PROJECTS.map((p) => ({
+  id: p.id,
+  filterId: p.category,
+  categoryLabel: p.categoryLabel,
+  title: p.title,
+  image: p.image,
+  imageAlt: p.imageAlt,
+  description: p.description,
+  accent: p.accent,
+  impactMetric: p.impactMetric,
+  deliverables: p.deliverables,
+  formServiceValue: p.formServiceValue,
+}));
+
+const fromGallery = (g: GalleryItem): ShowcaseItem => ({
+  id: g.id,
+  filterId: g.category,
+  categoryLabel: g.category,
+  title: g.title,
+  image: g.imageUrl,
+  fallbackImage: fallbackImageUrl(g.driveId),
+  imageAlt: g.title,
+  description: g.description,
+  accent: groupOfService(g.category) === 'Our Services' ? 'gold' : 'cyan',
+  formServiceValue: FORM_VALUE_FOR_SERVICE[g.category as CatalogService] ?? 'Graphic Design',
+});
 
 interface PortfolioSectionProps {
   onStartSimilarProject: (serviceFormValue: string) => void;
@@ -16,14 +63,31 @@ interface PortfolioSectionProps {
 export function PortfolioSection({
   onStartSimilarProject,
 }: PortfolioSectionProps) {
-  const [activeFilter, setActiveFilter] = useState<PortfolioFilterId>('all');
-  const [selectedProject, setSelectedProject] =
-    useState<PortfolioProject | null>(null);
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [selectedProject, setSelectedProject] = useState<ShowcaseItem | null>(null);
+  const [gallery, setGallery] = useState<GalleryItem[]>([]);
+
+  // Live gallery managed from the admin portal.
+  useEffect(() => subscribePublicGallery(setGallery), []);
+
+  const usingGallery = gallery.length > 0;
+  const items = useMemo(() => (usingGallery ? gallery.map(fromGallery) : SAMPLE_ITEMS), [usingGallery, gallery]);
+  const filters = useMemo(() => {
+    if (!usingGallery) return PORTFOLIO_FILTERS.map((f) => ({ id: f.id as string, label: f.label }));
+    const present = new Set(gallery.map((g) => g.category));
+    return [
+      { id: 'all', label: 'All Work' },
+      ...ALL_CATALOG_SERVICES.filter((s) => present.has(s.name)).map((s) => ({ id: s.name as string, label: s.name as string })),
+    ];
+  }, [usingGallery, gallery]);
+
+  // If the chosen category disappears (e.g. its last image was removed), show all.
+  useEffect(() => {
+    if (!filters.some((f) => f.id === activeFilter)) setActiveFilter('all');
+  }, [filters, activeFilter]);
 
   const visibleProjects =
-    activeFilter === 'all'
-      ? PORTFOLIO_PROJECTS
-      : PORTFOLIO_PROJECTS.filter((project) => project.category === activeFilter);
+    activeFilter === 'all' ? items : items.filter((item) => item.filterId === activeFilter);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -61,7 +125,7 @@ export function PortfolioSection({
             role="tablist"
             aria-label="Portfolio Categories"
           >
-            {PORTFOLIO_FILTERS.map((filter) => {
+            {filters.map((filter) => {
               const isSelected = activeFilter === filter.id;
               return (
                 <button
@@ -96,8 +160,9 @@ export function PortfolioSection({
                 } transition-colors duration-surface-enter flex flex-col`}
               >
                 <div className="overflow-hidden">
-                  <ResilientImage
+                  <SmartImage
                     src={project.image}
+                    fallbackSrc={project.fallbackImage}
                     alt={project.imageAlt}
                     fallbackTitle={project.title}
                     className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-surface-enter"
@@ -115,6 +180,11 @@ export function PortfolioSection({
                     <h3 className="font-headline text-title-lg text-on-surface">
                       {project.title}
                     </h3>
+                    {usingGallery && project.description && (
+                      <p className="font-body text-body-md text-on-surface-variant line-clamp-2">
+                        {project.description}
+                      </p>
+                    )}
                   </div>
                   <button
                     type="button"
@@ -141,9 +211,10 @@ export function PortfolioSection({
               setSelectedProject(null);
             }
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-surface/80 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex justify-center overflow-y-auto overscroll-contain p-gutter-lg bg-surface/80 backdrop-blur-md"
         >
-          <div className="max-w-lg w-full p-gutter-xl rounded-xl bg-surface-container border border-outline-gold flex flex-col gap-gutter-md">
+          {/* my-auto centres the card, but lets it scroll when taller than the screen */}
+          <div className="my-auto max-w-lg w-full p-gutter-xl rounded-xl bg-surface-container border border-outline-gold flex flex-col gap-gutter-md">
             <div className="flex items-center justify-between gap-gutter-md">
               <span className="font-label text-label-sm text-neon-cyan">
                 {selectedProject.categoryLabel}
@@ -159,11 +230,12 @@ export function PortfolioSection({
             </div>
 
             <div className="overflow-hidden rounded-lg border border-outline">
-              <ResilientImage
+              <SmartImage
                 src={selectedProject.image}
+                fallbackSrc={selectedProject.fallbackImage}
                 alt={selectedProject.imageAlt}
                 fallbackTitle={selectedProject.title}
-                className="w-full h-48 object-cover"
+                className={`w-full object-cover ${usingGallery ? 'max-h-[50vh]' : 'h-48'}`}
               />
             </div>
 
@@ -178,12 +250,13 @@ export function PortfolioSection({
               {selectedProject.description}
             </p>
 
+            {(selectedProject.impactMetric || selectedProject.deliverables?.length) && (
             <div className="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline">
               <div className="font-label text-label-sm text-luxury-gold tabular-nums">
                 {selectedProject.impactMetric}
               </div>
               <div className="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-xs text-label-sm text-on-surface-variant">
-                {selectedProject.deliverables.map((item) => (
+                {selectedProject.deliverables?.map((item) => (
                   <span key={item} className="inline-flex items-center gap-1.5">
                     <CheckCircle2
                       className="w-3.5 h-3.5 text-neon-cyan shrink-0"
@@ -194,6 +267,7 @@ export function PortfolioSection({
                 ))}
               </div>
             </div>
+            )}
 
             <button
               type="button"

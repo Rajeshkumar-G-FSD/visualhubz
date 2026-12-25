@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ChatAssistant } from './components/ChatAssistant';
 import { AdvantagesAndProcess } from './components/AdvantagesAndProcess';
@@ -12,7 +12,11 @@ import { ServicesSection } from './components/ServicesSection';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { AdminErrorBoundary } from './components/admin/AdminErrorBoundary';
 import { initAnalytics } from './lib/firebase';
+
+// Admin code (incl. Firebase Auth) downloads only when the portal is opened.
+const AdminPortal = lazy(() => import('./components/admin/AdminPortal'));
 
 const TRACKED_SECTIONS = [
   'home',
@@ -28,6 +32,24 @@ export default function App() {
   const [selectedService, setSelectedService] = useState('Graphic Design');
   const [selectedBudget, setSelectedBudget] = useState('9999');
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [adminOpen, setAdminOpen] = useState(
+    () => typeof window !== 'undefined' && window.location.hash === '#admin',
+  );
+
+  const openAdmin = useCallback(() => setAdminOpen(true), []);
+  const closeAdmin = useCallback(() => {
+    setAdminOpen(false);
+    if (window.location.hash === '#admin') {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }, []);
+
+  // Visiting yoursite.com/#admin also opens the portal.
+  useEffect(() => {
+    const onHash = () => window.location.hash === '#admin' && setAdminOpen(true);
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
 
   useEffect(() => {
     initAnalytics();
@@ -79,7 +101,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-clip bg-surface text-on-surface">
-      <SiteHeader activeSection={activeSection} />
+      <SiteHeader activeSection={activeSection} onAdminClick={openAdmin} />
       <main className="flex-1">
         <HeroSection />
         <FeatureBanners />
@@ -97,8 +119,15 @@ export default function App() {
           onBudgetChange={setSelectedBudget}
         />
       </main>
-      <SiteFooter showBackToTop={showBackToTop} />
+      <SiteFooter showBackToTop={showBackToTop} onAdminClick={openAdmin} />
       <ChatAssistant />
+      {adminOpen && (
+        <AdminErrorBoundary onClose={closeAdmin}>
+          <Suspense fallback={<div className="fixed inset-0 z-[200] bg-surface" />}>
+            <AdminPortal onClose={closeAdmin} />
+          </Suspense>
+        </AdminErrorBoundary>
+      )}
     </div>
   );
 }

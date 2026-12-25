@@ -7,7 +7,8 @@ import {
   Phone,
   Rocket,
 } from 'lucide-react';
-import { BRAND_IMAGES, CONTACT_INFO } from '../data/agencyData';
+import { BRAND_IMAGES, CONTACT_FORM_SERVICES, CONTACT_INFO } from '../data/agencyData';
+import { saveContactEnquiry } from '../lib/firebase';
 import { ResilientImage } from './ResilientImage';
 import { AnimatedHeading, AnimatedSubtitle, TypedLabel } from './AnimatedText';
 
@@ -33,7 +34,12 @@ const SOCIAL_CHANNELS: {
   { id: 'Facebook', handle: 'fb.com/visualhubz', hoverGold: false },
   { id: 'LinkedIn', handle: 'linkedin.com/company/visualhubz', hoverGold: false },
   { id: 'YouTube', handle: 'youtube.com/@visualhubz', hoverGold: true },
-  { id: 'WhatsApp', handle: '+91 98765 43210 (Direct Desk)', hoverGold: true },
+  {
+    id: 'WhatsApp',
+    handle: `${CONTACT_INFO.phone} (Direct Desk)`,
+    hoverGold: true,
+    href: `https://wa.me/${CONTACT_INFO.whatsappNumber}`,
+  },
 ];
 
 export function ContactSection({
@@ -49,6 +55,7 @@ export function ContactSection({
   const [message, setMessage] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
   const [activeSocialNote, setActiveSocialNote] = useState<string | null>(null);
 
   useEffect(() => {
@@ -57,7 +64,7 @@ export function ContactSection({
     }
   }, [selectedService, selectedBudget]);
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setErrorMsg(null);
 
@@ -86,6 +93,28 @@ export function ContactSection({
     if (trimmedMessage.length < 10) {
       setErrorMsg('Please tell us a little about your project (at least 10 characters).');
       return;
+    }
+
+    const service = CONTACT_FORM_SERVICES.find((s) => s.value === selectedService);
+    setSending(true);
+    try {
+      await saveContactEnquiry({
+        name: trimmedName.slice(0, 80),
+        email: trimmedEmail.slice(0, 120),
+        phone: trimmedPhone.slice(0, 20),
+        company: company.trim().slice(0, 120),
+        category: service?.group ?? '',
+        service: service?.label ?? selectedService,
+        budget: selectedBudget,
+        message: trimmedMessage.slice(0, 2000),
+      });
+    } catch {
+      setErrorMsg(
+        `Sorry, we couldn't send your enquiry. Please check your connection and try again, or WhatsApp us on ${CONTACT_INFO.phone}.`,
+      );
+      return;
+    } finally {
+      setSending(false);
     }
 
     setSubmitted(true);
@@ -141,10 +170,10 @@ export function ContactSection({
                   EMAIL
                 </div>
                 <a
-                  href="mailto:hello@visualhubz.com"
+                  href={`mailto:${CONTACT_INFO.email}`}
                   className="font-body text-body-md text-on-surface hover:text-neon-cyan transition-colors duration-state-change"
                 >
-                  hello@visualhubz.com
+                  {CONTACT_INFO.email}
                 </a>
               </div>
             </div>
@@ -159,10 +188,10 @@ export function ContactSection({
                   PHONE
                 </div>
                 <a
-                  href="tel:+919876543210"
+                  href={CONTACT_INFO.phoneHref}
                   className="font-body text-body-md text-on-surface tabular-nums hover:text-luxury-gold transition-colors duration-state-change"
                 >
-                  +91 98765 43210
+                  {CONTACT_INFO.phone}
                 </a>
               </div>
             </div>
@@ -176,9 +205,15 @@ export function ContactSection({
                 <div className="font-label text-label-sm text-on-surface-variant">
                   LOCATION
                 </div>
-                <div className="font-body text-body-md text-on-surface">
-                  Mumbai &amp; Bengaluru, India
-                </div>
+                <a
+                  href={CONTACT_INFO.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Open in Google Maps"
+                  className="font-body text-body-md text-on-surface hover:text-luxury-gold transition-colors duration-state-change"
+                >
+                  {CONTACT_INFO.location}
+                </a>
               </div>
             </div>
 
@@ -278,7 +313,7 @@ export function ContactSection({
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+91 98765 43210"
+                placeholder="10-digit mobile number"
                 inputMode="tel"
                 className="w-full px-gutter-md py-gutter-md rounded bg-surface-container-high text-on-surface placeholder-on-surface-variant/60 border border-outline focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan focus:outline-none font-body text-body-md"
               />
@@ -306,30 +341,11 @@ export function ContactSection({
                 onChange={(e) => onServiceChange(e.target.value)}
                 className="w-full px-gutter-md py-gutter-md rounded bg-surface-container-high text-on-surface border border-outline focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan focus:outline-none font-body text-body-md"
               >
-                <option value="Graphic Design">
-                  01. Graphic Design &amp; Branding
-                </option>
-                <option value="Video Editing">
-                  02. Video Editing &amp; Reels Creation
-                </option>
-                <option value="Product Photoshoots">
-                  03. Product Photoshoots
-                </option>
-                <option value="Social Media Marketing">
-                  04. Social Media Marketing
-                </option>
-                <option value="Website Design">
-                  05. Website Design &amp; Development
-                </option>
-                <option value="SEO">
-                  06. SEO – Search Engine Optimization
-                </option>
-                <option value="Google & Meta Ads">
-                  07. Google &amp; Meta Ads
-                </option>
-                <option value="Content & Email">
-                  08. Content &amp; Email Marketing
-                </option>
+                {CONTACT_FORM_SERVICES.map((option, index) => (
+                  <option key={option.value} value={option.value}>
+                    {String(index + 1).padStart(2, '0')}. {option.label}
+                  </option>
+                ))}
               </select>
             </label>
 
@@ -380,14 +396,15 @@ export function ContactSection({
             <div className="sm:col-span-2 pt-gutter-sm">
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-xl py-gutter-md rounded bg-accent text-on-accent border border-luxury-gold hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold"
+                disabled={sending}
+                className="w-full disabled:opacity-60 disabled:cursor-wait inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-xl py-gutter-md rounded bg-accent text-on-accent border border-luxury-gold hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold"
               >
                 <Rocket
                   className="w-5 h-5 shrink-0"
                   aria-hidden="true"
                 />
                 <span className="font-body text-label-sm sm:text-label-lg">
-                  LET&apos;S TALK ABOUT YOUR PROJECT
+                  {sending ? 'SENDING…' : "LET'S TALK ABOUT YOUR PROJECT"}
                 </span>
               </button>
             </div>
