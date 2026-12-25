@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { ABOUT_IMAGES, ABOUT_SKILLS, ABOUT_STATS } from '../data/agencyData';
 import { Eyebrow, HireBadge } from './DesignBits';
 import { ResilientImage } from './ResilientImage';
+import { AnimatedHeading, AnimatedSubtitle } from './AnimatedText';
 
 function AnimatedCounter({
   target,
@@ -83,10 +84,14 @@ export function AboutSection() {
       <div className="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
         <div className="flex flex-col items-center gap-gutter-md text-center">
           <Eyebrow center>About Visual Hubz</Eyebrow>
-          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance max-w-2xl">
+          <AnimatedHeading
+            text="We Turn Ideas Into Digital Impact"
+            align="center"
+            className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance max-w-2xl"
+          >
             We Turn Ideas Into{' '}
             <span className="text-luxury-gold">Digital Impact</span>
-          </h2>
+          </AnimatedHeading>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-center">
@@ -115,13 +120,10 @@ export function AboutSection() {
 
           {/* Copy + skills */}
           <div className="flex flex-col gap-gutter-lg">
-            <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-              At Visual Hubz, we combine creativity, strategy, and technology
-              to help businesses stand out in a competitive digital landscape.
-              From branding and creative content to digital marketing and
-              website development, we provide solutions that build visibility,
-              strengthen brands, and generate measurable growth.
-            </p>
+            <AnimatedSubtitle
+              text="At Visual Hubz, we combine creativity, strategy, and technology to help businesses stand out in a competitive digital landscape. From branding and creative content to digital marketing and website development, we provide solutions that build visibility, strengthen brands, and generate measurable growth."
+              className="font-body text-body-lg text-on-surface-variant"
+            />
 
             <div className="flex flex-col gap-gutter-lg">
               {ABOUT_SKILLS.map((skill) => (

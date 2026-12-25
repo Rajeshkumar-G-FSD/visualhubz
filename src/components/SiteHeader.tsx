@@ -1,23 +1,17 @@
 import { useEffect, useState } from 'react';
 import {
-  Facebook,
   Instagram,
-  Linkedin,
   Mail,
   MapPin,
   Menu,
   Phone,
   X,
-  Youtube,
 } from 'lucide-react';
 import { CONTACT_INFO, NAV_LINKS } from '../data/agencyData';
 import { BrandMark } from './DesignBits';
 
 const SOCIALS = [
-  { label: 'Facebook', href: 'https://facebook.com/visualhubz', Icon: Facebook },
-  { label: 'Instagram', href: 'https://instagram.com/visualhubz.studio', Icon: Instagram },
-  { label: 'LinkedIn', href: 'https://linkedin.com/company/visualhubz', Icon: Linkedin },
-  { label: 'YouTube', href: 'https://youtube.com/@visualhubz', Icon: Youtube },
+  { label: 'Instagram', href: CONTACT_INFO.instagram, Icon: Instagram },
 ];
 
 function TopBar() {
@@ -45,6 +39,9 @@ function TopBar() {
           </span>
         </div>
         <div className="flex items-center gap-gutter-sm pl-gutter-xl pr-gutter-lg bg-luxury-gold [clip-path:polygon(24px_0,100%_0,100%_100%,0_100%)]">
+          <span className="font-body text-label-sm text-on-accent font-semibold">
+            Follow us
+          </span>
           {SOCIALS.map(({ label, href, Icon }) => (
             <a
               key={label}

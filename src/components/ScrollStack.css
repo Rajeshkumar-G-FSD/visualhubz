@@ -1,0 +1,50 @@
+/* Styles for ScrollStack (written for this project). */
+
+.scroll-stack {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-stack--contained {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* Let the page keep scrolling once the stack reaches its end. */
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.scroll-stack--contained::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-stack__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll-stack__slot {
+  position: sticky;
+}
+
+.scroll-stack__end {
+  flex-shrink: 0;
+}
+
+.scroll-stack-card {
+  position: relative;
+  transform-origin: top center;
+  will-change: transform;
+  --scroll-stack-dim: 0;
+}
+
+.scroll-stack-card__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #020817;
+  opacity: var(--scroll-stack-dim);
+  pointer-events: none;
+}

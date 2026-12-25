@@ -1,5 +1,6 @@
 import { CheckCircle2 } from 'lucide-react';
 import { PRICING_TIERS } from '../data/agencyData';
+import { AnimatedHeading, AnimatedSubtitle, TypedLabel } from './AnimatedText';
 
 interface PricingSectionProps {
   onSelectPlan: (budgetValue: string) => void;
@@ -13,17 +14,22 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
     >
       <div className="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
         <div className="text-center max-w-2xl mx-auto flex flex-col gap-gutter-sm">
-          <span className="font-label text-label-sm text-luxury-gold tracking-widest">
-            TRANSPARENT INVESTMENT
-          </span>
-          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+          <TypedLabel
+            text="TRANSPARENT INVESTMENT"
+            className="font-label text-label-sm text-luxury-gold tracking-widest"
+          />
+          <AnimatedHeading
+            text="CHOOSE THE RIGHT GROWTH PLAN"
+            align="center"
+            className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance"
+          >
             CHOOSE THE RIGHT{' '}
             <span className="text-electric-blue">GROWTH PLAN</span>
-          </h2>
-          <p className="font-body text-body-md text-on-surface-variant">
-            All packages below are starting prices and can be customized around
-            your brand&apos;s exact goals.
-          </p>
+          </AnimatedHeading>
+          <AnimatedSubtitle
+            text="All packages below are starting prices and can be customized around your brand's exact goals."
+            className="justify-center font-body text-body-md text-on-surface-variant"
+          />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">

@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
+import { ChatAssistant } from './components/ChatAssistant';
 import { AdvantagesAndProcess } from './components/AdvantagesAndProcess';
 import { ContactSection } from './components/ContactSection';
 import { FaqSection } from './components/FaqSection';
+import { FeatureBanners } from './components/FeatureBanners';
 import { HeroSection } from './components/HeroSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { PricingSection } from './components/PricingSection';
@@ -10,6 +12,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { initAnalytics } from './lib/firebase';
 
 const TRACKED_SECTIONS = [
   'home',
@@ -25,6 +28,10 @@ export default function App() {
   const [selectedService, setSelectedService] = useState('Graphic Design');
   const [selectedBudget, setSelectedBudget] = useState('9999');
   const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -71,10 +78,11 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-hidden bg-surface text-on-surface">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-surface text-on-surface">
       <SiteHeader activeSection={activeSection} />
       <main className="flex-1">
         <HeroSection />
+        <FeatureBanners />
         <AboutSection />
         <ServicesSection onSelectService={handleSelectService} />
         <AdvantagesAndProcess />
@@ -90,6 +98,7 @@ export default function App() {
         />
       </main>
       <SiteFooter showBackToTop={showBackToTop} />
+      <ChatAssistant />
     </div>
   );
 }

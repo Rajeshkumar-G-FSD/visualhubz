@@ -1,5 +1,5 @@
-import { ArrowUp } from 'lucide-react';
-import { NAV_LINKS } from '../data/agencyData';
+import { ArrowUp, Instagram } from 'lucide-react';
+import { CONTACT_INFO, NAV_LINKS } from '../data/agencyData';
 import { BrandMark } from './DesignBits';
 
 const SERVICE_FOOTER_LINKS = [
@@ -19,7 +19,7 @@ export function SiteFooter({ showBackToTop }: { showBackToTop: boolean }) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
             <div className="flex flex-col gap-gutter-md">
               <div className="flex items-center gap-gutter-md">
-                <BrandMark className="w-14 h-14" />
+                <BrandMark className="h-14" />
                 <div>
                   <div className="font-headline text-title-lg text-on-surface">
                     VISUAL <span className="text-luxury-gold">HUBZ</span>
@@ -84,6 +84,15 @@ export function SiteFooter({ showBackToTop }: { showBackToTop: boolean }) {
               <p className="font-body text-body-md text-on-surface-variant">
                 Mumbai &amp; Bengaluru, India
               </p>
+              <a
+                href={CONTACT_INFO.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-gutter-sm font-body text-body-md text-on-surface-variant hover:text-luxury-gold transition-colors duration-state-change"
+              >
+                <Instagram className="w-4 h-4 text-luxury-gold" aria-hidden="true" />
+                {CONTACT_INFO.instagramHandle}
+              </a>
             </div>
           </div>
 
@@ -103,7 +112,7 @@ export function SiteFooter({ showBackToTop }: { showBackToTop: boolean }) {
           href="#home"
           id="back-to-top"
           aria-label="Back to top"
-          className="fixed bottom-gutter-lg right-gutter-lg z-40 inline-flex items-center justify-center p-gutter-md rounded-full bg-surface-container-high text-luxury-gold border border-outline-gold hover:border-luxury-gold transition-colors duration-state-change min-w-[44px] min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold"
+          className="fixed bottom-[96px] right-[28px] z-40 inline-flex items-center justify-center p-gutter-md rounded-full bg-surface-container-high text-luxury-gold border border-outline-gold hover:border-luxury-gold transition-colors duration-state-change min-w-[44px] min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold"
         >
           <ArrowUp className="w-5 h-5" aria-hidden="true" />
         </a>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
 import { TESTIMONIALS } from '../data/agencyData';
 import { ResilientImage } from './ResilientImage';
+import { AnimatedHeading, TypedLabel } from './AnimatedText';
 
 export function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -21,12 +22,13 @@ export function TestimonialsSection() {
       <div className="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
           <div className="flex flex-col gap-gutter-sm">
-            <span className="font-label text-label-sm text-neon-cyan tracking-widest">
-              CLIENT STORIES
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            <TypedLabel
+              text="CLIENT STORIES"
+              className="font-label text-label-sm text-neon-cyan tracking-widest"
+            />
+            <AnimatedHeading text="WHAT OUR CLIENTS SAY" className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
               WHAT OUR <span className="text-luxury-gold">CLIENTS SAY</span>
-            </h2>
+            </AnimatedHeading>
           </div>
 
           <div className="flex items-center gap-gutter-sm">

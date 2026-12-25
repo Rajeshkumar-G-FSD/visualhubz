@@ -83,7 +83,8 @@ export interface FaqItem {
 }
 
 export const BRAND_IMAGES = {
-  logo: '',
+  logo: '/images/visualhubz_logo.jpeg',
+  logoMark: '/images/visualhubz_logo_mark.jpeg',
   heroDashboard:
     'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=75&auto=format&fit=crop',
   aboutWorkspace:
@@ -107,8 +108,12 @@ export const ABOUT_IMAGES = [
 export const CONTACT_INFO = {
   phone: '+91 98765 43210',
   phoneHref: 'tel:+919876543210',
+  // WhatsApp number in international format without '+' (used for wa.me links).
+  whatsappNumber: '919876543210',
   email: 'hello@visualhubz.com',
   location: 'Mumbai & Bengaluru, India',
+  instagram: 'https://www.instagram.com/visual_hubz/',
+  instagramHandle: '@visual_hubz',
 };
 
 export const ABOUT_SKILLS = [

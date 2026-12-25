@@ -1,9 +1,52 @@
-import { ArrowRight, Asterisk, Sparkle } from 'lucide-react';
+import { ArrowRight, Asterisk, Hand, MousePointer2, Sparkle } from 'lucide-react';
 import { HERO_COLLAGE } from '../data/agencyData';
 import { DotCluster, Eyebrow, HireBadge } from './DesignBits';
 import Galaxy from './Galaxy';
 import { NetworkCanvas } from './NetworkCanvas';
 import { ResilientImage } from './ResilientImage';
+import ScrollStack, { ScrollStackItem } from './ScrollStack';
+import { AnimatedHeading, AnimatedSubtitle } from './AnimatedText';
+
+const [tallImg, teamImg, portraitImg, meetingImg] = HERO_COLLAGE;
+
+const HERO_CARDS = [
+  {
+    title: 'Strategy That Delivers',
+    tag: 'Brand Strategy',
+    image: portraitImg,
+    alt: 'Visual Hubz account director',
+    position: 'object-[center_25%]',
+    stat: '+240%',
+    statLabel: 'Organic reach',
+  },
+  {
+    title: 'Creative Team at Work',
+    tag: 'Content Studio',
+    image: teamImg,
+    alt: 'Visual Hubz creative team working on campaigns',
+    position: 'object-center',
+    stat: '100+',
+    statLabel: 'Projects',
+  },
+  {
+    title: 'Campaigns That Convert',
+    tag: 'Performance Ads',
+    image: tallImg,
+    alt: 'Visual Hubz creative lead',
+    position: 'object-[center_35%]',
+    stat: '4.8x',
+    statLabel: 'Avg. ROAS',
+  },
+  {
+    title: 'Clients Who Celebrate',
+    tag: 'Client Success',
+    image: meetingImg,
+    alt: 'Client celebrating results with the Visual Hubz team',
+    position: 'object-center',
+    stat: '95%',
+    statLabel: 'Satisfaction',
+  },
+];
 
 const MARQUEE_ITEMS = [
   'Social Media Marketing',
@@ -46,7 +89,6 @@ function ServicesMarquee() {
 }
 
 export function HeroSection() {
-  const [tall, team, portrait, meeting] = HERO_COLLAGE;
   return (
     <>
       <section
@@ -84,18 +126,27 @@ export function HeroSection() {
 
         <div className="relative max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-2 gap-section items-center">
           <div className="flex flex-col gap-gutter-lg">
-            <Eyebrow>Capture. Create. Inspire.</Eyebrow>
+            <Eyebrow>
+              {[
+                'Capture. Create. Inspire.',
+                'Digital Marketing Agency',
+                'Shoot. Edit. Go Viral.',
+              ]}
+            </Eyebrow>
 
-            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            <AnimatedHeading
+              as="h1"
+              text="We Create Digital Experiences That Drive Results"
+              className="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance"
+            >
               We Create <span className="text-electric-blue">Digital Experiences</span>{' '}
               That <span className="text-luxury-gold">Drive Results</span>
-            </h1>
+            </AnimatedHeading>
 
-            <p className="font-body text-body-lg text-on-surface-variant max-w-xl text-pretty">
-              We are a full-service digital marketing agency helping businesses
-              build powerful brands, attract the right audience, and grow
-              faster in the digital world.
-            </p>
+            <AnimatedSubtitle
+              text="We are a full-service digital marketing agency helping businesses build powerful brands, attract the right audience, and grow faster in the digital world."
+              className="font-body text-body-lg text-on-surface-variant max-w-xl"
+            />
 
             <div className="flex flex-wrap items-center gap-gutter-xl pt-gutter-sm">
               <a
@@ -115,47 +166,69 @@ export function HeroSection() {
 
           </div>
 
-          {/* Image collage */}
-          <div className="relative mx-auto w-full max-w-[520px] aspect-[520/500]">
-            <div className="absolute left-0 top-[16%] w-[44%] h-[57%] rounded-3xl overflow-hidden border-2 border-outline-blue">
-              <ResilientImage
-                src={team}
-                alt="Visual Hubz strategists reviewing a campaign together"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="absolute right-[4%] top-0 w-[50%] h-[31%] overflow-hidden border-2 border-outline-blue rounded-t-[2.5rem] rounded-br-[2.5rem] rounded-bl-lg">
-              <ResilientImage
-                src={tall}
-                alt="Creative lead smiling in the studio"
-                className="w-full h-full object-cover object-top"
-              />
-            </div>
-            <div className="absolute right-0 top-[34%] w-[54%] h-[31%] rounded-2xl overflow-hidden border-2 border-outline-blue">
-              <ResilientImage
-                src={portrait}
-                alt="Account director portrait"
-                className="w-full h-full object-cover object-[center_25%]"
-              />
-            </div>
-            <div className="absolute right-[4%] bottom-0 w-[50%] h-[31%] overflow-hidden border-2 border-outline-blue rounded-b-[2.5rem] rounded-tl-[2.5rem] rounded-tr-lg">
-              <ResilientImage
-                src={meeting}
-                alt="Team planning a social media launch"
-                className="w-full h-full object-cover"
-              />
+          {/* Scroll-stacked photo cards */}
+          <div className="relative mx-auto w-full max-w-[540px]">
+            <div className="h-[420px] sm:h-[480px] rounded-[2rem] [mask-image:linear-gradient(to_bottom,black_82%,transparent)]">
+              <ScrollStack
+                stackPosition={20}
+                itemStackDistance={16}
+                itemDistance={40}
+                itemScale={0.04}
+                baseScale={0.86}
+                dimAmount={0.3}
+                holdDistance={60}
+              >
+                {HERO_CARDS.map((card) => (
+                  <ScrollStackItem
+                    key={card.title}
+                    itemClassName="h-[300px] sm:h-[340px] rounded-[2rem] overflow-hidden border-2 border-outline-blue bg-surface-container shadow-[0_25px_50px_-12px_rgba(0,0,0,0.7)]"
+                  >
+                    <ResilientImage
+                      src={card.image}
+                      alt={card.alt}
+                      className={`w-full h-full object-cover ${card.position}`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-surface/90 via-transparent to-transparent" />
+                    <div className="absolute bottom-0 inset-x-0 p-gutter-lg flex items-end justify-between gap-gutter-md">
+                      <div>
+                        <span className="inline-block rounded-full bg-surface/70 backdrop-blur-md border border-on-surface/15 px-gutter-sm py-0.5 font-body text-label-sm text-luxury-gold">
+                          {card.tag}
+                        </span>
+                        <p className="mt-gutter-xs font-headline text-title-lg text-on-surface">
+                          {card.title}
+                        </p>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <p className="font-headline text-headline-md text-luxury-gold tabular-nums">
+                          {card.stat}
+                        </p>
+                        <p className="font-body text-label-sm text-on-surface-variant">
+                          {card.statLabel}
+                        </p>
+                      </div>
+                    </div>
+                  </ScrollStackItem>
+                ))}
+              </ScrollStack>
             </div>
 
-            <HireBadge className="absolute left-[-4%] top-[58%]" />
+            <HireBadge className="absolute -left-3 top-2 sm:top-auto sm:-left-8 sm:bottom-16 z-20 scale-75 sm:scale-100" />
 
             <Sparkle
-              className="absolute right-[-3%] bottom-[14%] w-12 h-12 text-luxury-gold fill-luxury-gold animate-float-slow"
+              className="absolute -right-2 sm:-right-5 top-2 w-10 h-10 sm:w-12 sm:h-12 text-luxury-gold fill-luxury-gold animate-float-slow z-20 pointer-events-none"
               aria-hidden="true"
             />
             <Sparkle
-              className="absolute right-[9%] bottom-[24%] w-6 h-6 text-neon-cyan fill-neon-cyan"
+              className="absolute right-6 sm:right-4 top-14 w-5 h-5 text-neon-cyan fill-neon-cyan z-20 pointer-events-none"
               aria-hidden="true"
             />
+
+            <p className="mt-gutter-sm flex items-center justify-center gap-gutter-xs font-body text-label-sm text-on-surface-variant">
+              <MousePointer2 className="w-3.5 h-3.5 hidden md:inline" aria-hidden="true" />
+              <Hand className="w-3.5 h-3.5 md:hidden" aria-hidden="true" />
+              <span className="hidden md:inline">Scroll over the cards to explore</span>
+              <span className="md:hidden">Swipe up on the cards to explore</span>
+            </p>
           </div>
         </div>
       </section>

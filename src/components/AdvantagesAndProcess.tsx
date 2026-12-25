@@ -13,6 +13,7 @@ import {
   Users,
 } from 'lucide-react';
 import { ADVANTAGES, PROCESS_STEPS } from '../data/agencyData';
+import { AnimatedHeading, TypedLabel } from './AnimatedText';
 
 function AdvantageIcon({
   iconName,
@@ -78,13 +79,18 @@ export function AdvantagesAndProcess() {
       <section className="py-section lg:py-section-lg bg-surface-container border-b border-outline">
         <div className="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
           <div className="text-center max-w-2xl mx-auto flex flex-col gap-gutter-sm">
-            <span className="font-label text-label-sm text-neon-cyan tracking-widest">
-              THE AGENCY ADVANTAGE
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            <TypedLabel
+              text="THE AGENCY ADVANTAGE"
+              className="font-label text-label-sm text-neon-cyan tracking-widest"
+            />
+            <AnimatedHeading
+              text="WHY BRANDS CHOOSE VISUAL HUBZ"
+              align="center"
+              className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance"
+            >
               WHY BRANDS CHOOSE{' '}
               <span className="text-luxury-gold">VISUAL HUBZ</span>
-            </h2>
+            </AnimatedHeading>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
@@ -122,13 +128,18 @@ export function AdvantagesAndProcess() {
       <section className="py-section lg:py-section-lg bg-surface border-b border-outline">
         <div className="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
           <div className="text-center max-w-2xl mx-auto flex flex-col gap-gutter-sm">
-            <span className="font-label text-label-sm text-luxury-gold tracking-widest">
-              HOW WE WORK
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            <TypedLabel
+              text="HOW WE WORK"
+              className="font-label text-label-sm text-luxury-gold tracking-widest"
+            />
+            <AnimatedHeading
+              text="FROM IDEAS TO IMPACT – OUR PROCESS"
+              align="center"
+              className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance"
+            >
               FROM IDEAS TO IMPACT –{' '}
               <span className="text-electric-blue">OUR PROCESS</span>
-            </h2>
+            </AnimatedHeading>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-md items-stretch">

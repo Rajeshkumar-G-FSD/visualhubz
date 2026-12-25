@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { FAQS } from '../data/agencyData';
+import { AnimatedHeading, TypedLabel } from './AnimatedText';
 
 export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(
@@ -11,12 +12,17 @@ export function FaqSection() {
     <section className="py-section lg:py-section-lg bg-surface border-b border-outline">
       <div className="max-w-4xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
         <div className="text-center flex flex-col gap-gutter-sm">
-          <span className="font-label text-label-sm text-luxury-gold tracking-widest">
-            ANSWERS &amp; CLARITY
-          </span>
-          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+          <TypedLabel
+            text="ANSWERS & CLARITY"
+            className="font-label text-label-sm text-luxury-gold tracking-widest"
+          />
+          <AnimatedHeading
+            text="FREQUENTLY ASKED QUESTIONS"
+            align="center"
+            className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance"
+          >
             FREQUENTLY ASKED <span className="text-electric-blue">QUESTIONS</span>
-          </h2>
+          </AnimatedHeading>
         </div>
 
         <div className="flex flex-col gap-gutter-md">

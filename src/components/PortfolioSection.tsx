@@ -7,6 +7,7 @@ import {
   type PortfolioProject,
 } from '../data/agencyData';
 import { ResilientImage } from './ResilientImage';
+import { AnimatedHeading, TypedLabel } from './AnimatedText';
 
 interface PortfolioSectionProps {
   onStartSimilarProject: (serviceFormValue: string) => void;
@@ -42,13 +43,17 @@ export function PortfolioSection({
       <div className="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
         <div className="flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-sm">
-            <span className="font-label text-label-sm text-neon-cyan tracking-widest">
-              OUR CREATIVE WORK
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            <TypedLabel
+              text="OUR CREATIVE WORK"
+              className="font-label text-label-sm text-neon-cyan tracking-widest"
+            />
+            <AnimatedHeading
+              text="CREATIVITY THAT SPEAKS FOR YOUR BRAND."
+              className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance"
+            >
               CREATIVITY THAT SPEAKS FOR{' '}
               <span className="text-luxury-gold">YOUR BRAND.</span>
-            </h2>
+            </AnimatedHeading>
           </div>
 
           <div

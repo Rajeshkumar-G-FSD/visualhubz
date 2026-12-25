@@ -1,12 +1,16 @@
 import { useId } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { TypedLabel } from './AnimatedText';
 
-/** Two-dot eyebrow label used above section headings. */
+/**
+ * Two-dot eyebrow label used above section headings. A string (or an array
+ * of strings to cycle through) is typed out with the TextType animation.
+ */
 export function Eyebrow({
   children,
   center = false,
 }: {
-  children: React.ReactNode;
+  children: string | string[];
   center?: boolean;
 }) {
   return (
@@ -17,22 +21,24 @@ export function Eyebrow({
         <span className="w-4 h-4 rounded-full bg-luxury-gold" />
         <span className="w-4 h-4 rounded-full bg-electric-blue ring-2 ring-surface" />
       </span>
-      <span className="font-body text-title-md text-on-surface-variant">
-        {children}
-      </span>
+      <TypedLabel
+        text={children}
+        className="font-body text-title-md text-on-surface-variant"
+      />
     </div>
   );
 }
 
-/** "VH" monogram used as the site logo. */
-export function BrandMark({ className = 'w-11 h-11' }: { className?: string }) {
+/** Visual Hubz VH camera-lens logo mark. */
+export function BrandMark({ className = 'h-11' }: { className?: string }) {
   return (
-    <span
-      className={`${className} inline-flex items-center justify-center rounded-full bg-luxury-gold text-on-accent font-headline font-bold text-title-md tracking-tight shrink-0`}
-      aria-hidden="true"
-    >
-      VH
-    </span>
+    <img
+      src="/images/visualhubz_logo_mark.jpeg"
+      alt="Visual Hubz logo"
+      width={810}
+      height={600}
+      className={`${className} w-auto rounded-md shrink-0`}
+    />
   );
 }
 

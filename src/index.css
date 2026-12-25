@@ -147,3 +147,8 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep anchor targets clear of the sticky header */
+html {
+  scroll-padding-top: var(--header-h, 110px);
+}

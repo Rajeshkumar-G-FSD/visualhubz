@@ -7,8 +7,9 @@ import {
   Phone,
   Rocket,
 } from 'lucide-react';
-import { BRAND_IMAGES } from '../data/agencyData';
+import { BRAND_IMAGES, CONTACT_INFO } from '../data/agencyData';
 import { ResilientImage } from './ResilientImage';
+import { AnimatedHeading, AnimatedSubtitle, TypedLabel } from './AnimatedText';
 
 interface ContactSectionProps {
   selectedService: string;
@@ -17,8 +18,18 @@ interface ContactSectionProps {
   onBudgetChange: (value: string) => void;
 }
 
-const SOCIAL_CHANNELS = [
-  { id: 'Instagram', handle: '@visualhubz.studio', hoverGold: false },
+const SOCIAL_CHANNELS: {
+  id: string;
+  handle: string;
+  hoverGold: boolean;
+  href?: string;
+}[] = [
+  {
+    id: 'Instagram',
+    handle: CONTACT_INFO.instagramHandle,
+    hoverGold: false,
+    href: CONTACT_INFO.instagram,
+  },
   { id: 'Facebook', handle: 'fb.com/visualhubz', hoverGold: false },
   { id: 'LinkedIn', handle: 'linkedin.com/company/visualhubz', hoverGold: false },
   { id: 'YouTube', handle: 'youtube.com/@visualhubz', hoverGold: true },
@@ -93,17 +104,21 @@ export function ContactSection({
       <div className="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-sm">
-            <span className="font-label text-label-sm text-neon-cyan tracking-widest">
-              START A CONVERSATION
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            <TypedLabel
+              text="START A CONVERSATION"
+              className="font-label text-label-sm text-neon-cyan tracking-widest"
+            />
+            <AnimatedHeading
+              text="LET'S BUILD SOMETHING AMAZING TOGETHER."
+              className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance"
+            >
               LET&apos;S BUILD SOMETHING{' '}
               <span className="text-luxury-gold">AMAZING TOGETHER.</span>
-            </h2>
-            <p className="font-body text-body-md text-on-surface-variant text-pretty">
-              Have a project in mind? Let&apos;s discuss your goals and create a
-              digital strategy that takes your business to the next level.
-            </p>
+            </AnimatedHeading>
+            <AnimatedSubtitle
+              text="Have a project in mind? Let's discuss your goals and create a digital strategy that takes your business to the next level."
+              className="font-body text-body-md text-on-surface-variant"
+            />
           </div>
 
           <div className="rounded-xl overflow-hidden border border-outline-blue">
@@ -169,7 +184,24 @@ export function ContactSection({
 
             <div className="pt-gutter-sm border-t border-outline flex flex-col gap-gutter-sm">
               <div className="flex flex-wrap items-center gap-gutter-sm">
-                {SOCIAL_CHANNELS.map((channel) => (
+                {SOCIAL_CHANNELS.map((channel) => {
+                  const chipClass = `px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline font-label text-label-sm text-on-surface-variant transition-colors duration-state-change min-h-[36px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan ${
+                    channel.hoverGold
+                      ? 'hover:border-luxury-gold hover:text-luxury-gold'
+                      : 'hover:border-neon-cyan hover:text-neon-cyan'
+                  }`;
+                  return channel.href ? (
+                    <a
+                      key={channel.id}
+                      href={channel.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${channel.id} ${channel.handle}`}
+                      className={chipClass}
+                    >
+                      {channel.id}
+                    </a>
+                  ) : (
                   <button
                     key={channel.id}
                     type="button"
@@ -179,15 +211,12 @@ export function ContactSection({
                         `${channel.id}: ${channel.handle} — available Mon–Sat, 10:00–19:00 IST`,
                       )
                     }
-                    className={`px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline font-label text-label-sm text-on-surface-variant transition-colors duration-state-change min-h-[36px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan ${
-                      channel.hoverGold
-                        ? 'hover:border-luxury-gold hover:text-luxury-gold'
-                        : 'hover:border-neon-cyan hover:text-neon-cyan'
-                    }`}
+                    className={chipClass}
                   >
                     {channel.id}
                   </button>
-                ))}
+                  );
+                })}
               </div>
               {activeSocialNote && (
                 <p className="font-body text-label-sm text-neon-cyan">
