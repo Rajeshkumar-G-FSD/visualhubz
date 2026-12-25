@@ -1,4 +1,4 @@
-import { ArrowUp, Instagram, LockKeyhole } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Instagram, LockKeyhole } from 'lucide-react';
 import { CONTACT_INFO, NAV_LINKS } from '../data/agencyData';
 import { BrandMark } from './DesignBits';
 
@@ -126,6 +126,28 @@ export function SiteFooter({
                 <LockKeyhole className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
+          </div>
+
+          <div className="mt-gutter-lg mb-20 sm:mb-0 flex justify-center">
+            <a
+              href="https://www.datazync.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative inline-flex items-center gap-2 rounded-full border border-outline px-gutter-lg py-gutter-sm font-body text-label-lg text-on-surface-variant overflow-hidden transition-all duration-300 hover:border-outline-gold hover:text-on-surface hover:shadow-[0_0_24px_rgba(255,201,40,0.25)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luxury-gold"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-luxury-gold/15 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+              />
+              <span className="relative">Developed by</span>
+              <span className="relative font-semibold bg-gradient-to-r from-neon-cyan via-electric-blue to-luxury-gold bg-[length:200%_auto] bg-left bg-clip-text text-transparent transition-[background-position] duration-500 group-hover:bg-right">
+                DataZync
+              </span>
+              <ArrowUpRight
+                className="relative w-4 h-4 text-luxury-gold transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-12"
+                aria-hidden="true"
+              />
+            </a>
           </div>
         </div>
       </footer>
